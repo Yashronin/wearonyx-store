@@ -264,7 +264,7 @@
       let gy = my;
       let hasMoved = false;
 
-      const GLOW_CARDS = ".product-media, .collection-card, .surface-card, .stat-card, .review-card, .journal-card, .choice-card, .filter-sidebar, .delivery-box, .season-portrait-frame, .season-glass-panel";
+      const GLOW_CARDS = ".product-media, .collection-card, .surface-card, .stat-card, .review-card, .journal-card, .choice-card, .filter-sidebar, .delivery-box";
 
       function showCursor() {
         if (!hasMoved) return;
@@ -1042,7 +1042,7 @@
 
   function openFilmModal() {
     const scenes = [
-      { img: "assets/images/season-winter.webp?v=1", tag: "SCENE 01 / 04", title: "Winter · Sardi (सर्दी)" },
+      { img: "assets/images/hero.webp?v=2", tag: "SCENE 01 / 04", title: "Monolith Concrete Hall" },
       { img: "assets/images/editorial-fleece.webp?v=2", tag: "SCENE 02 / 04", title: "520 GSM Structured Loopback" },
       { img: "assets/images/editorial-tailoring.webp?v=2", tag: "SCENE 03 / 04", title: "Permanent Pintuck Geometry" },
       { img: "assets/images/editorial-craft.webp?v=2", tag: "SCENE 04 / 04", title: "Calfskin & Satin Titanium" }
@@ -1097,141 +1097,14 @@
   }
 
   /* ------------------------------------------------------------------------
-     Automatic 4-Season System (Month-Driven, Zero Manual Edits Needed)
-     Spring – Basant (बसंत): Feb–Apr | Summer – Garmi (गर्मी): May–Aug
-     Autumn – Patjhad (पतझड़): Sep–Nov | Winter – Sardi (सर्दी): Dec–Jan
+     Auto-Rotation Lookbook & Mockup Pools
      ------------------------------------------------------------------------ */
-  const SEASONS = {
-    spring: {
-      key: "spring",
-      nameEn: "Spring",
-      nameHiLatin: "Basant",
-      nameHi: "बसंत",
-      fullLabel: "Spring – Basant (बसंत)",
-      shortLabel: "Spring · Basant",
-      months: [1, 2, 3],
-      monthsText: "Feb – Apr",
-      eyebrow: "Spring · Basant (बसंत) Edit",
-      heroSub: "Crisp transitional poplin overshirts and breathable matte cotton calibrated for mild daylight.",
-      desc: "Light structured overshirts layered over matte-black essentials for crisp Basant mornings and calm studio evenings.",
-      ticker: "Spring · Basant (बसंत) Edit",
-      portrait: "assets/images/season-spring.webp?v=1",
-      portraitAlt: "Model wearing ONYX Spring Basant slate-silver overshirt over matte black tee",
-      productIds: ["onyx-004", "onyx-011", "onyx-001", "onyx-005"]
-    },
-    summer: {
-      key: "summer",
-      nameEn: "Summer",
-      nameHiLatin: "Garmi",
-      nameHi: "गर्मी",
-      fullLabel: "Summer – Garmi (गर्मी)",
-      shortLabel: "Summer · Garmi",
-      months: [4, 5, 6, 7],
-      monthsText: "May – Aug",
-      eyebrow: "Summer · Garmi (गर्मी) Edit",
-      heroSub: "Breathable 320 GSM organic cotton silhouettes, smoked acetate eyewear, and sharp monochrome ease.",
-      desc: "Airy heavyweight tees cut with dropped shoulders, paired with UV-smoked eyewear engineered for bright Garmi afternoons.",
-      ticker: "Summer · Garmi (गर्मी) Edit",
-      portrait: "assets/images/season-summer.webp?v=1",
-      portraitAlt: "Model wearing ONYX Summer Garmi oversized charcoal tee with dark smoked sunglasses",
-      productIds: ["onyx-001", "onyx-005", "onyx-013", "onyx-009"]
-    },
-    autumn: {
-      key: "autumn",
-      nameEn: "Autumn",
-      nameHiLatin: "Patjhad",
-      nameHi: "पतझड़",
-      fullLabel: "Autumn – Patjhad (पतझड़)",
-      shortLabel: "Autumn · Patjhad",
-      months: [8, 9, 10],
-      monthsText: "Sep – Nov",
-      eyebrow: "Autumn · Patjhad (पतझड़) Edit",
-      heroSub: "Structured layering, permanent pintuck joggers, full-grain calfskin, and cool evening utility.",
-      desc: "Transitional stone-grey fleece under utility overshirts, tailored joggers, and tactile basalt leather for Patjhad nights.",
-      ticker: "Autumn · Patjhad (पतझड़) Edit",
-      portrait: "assets/images/season-autumn.webp?v=1",
-      portraitAlt: "Model wearing ONYX Autumn Patjhad stone-grey hoodie under matte black utility overshirt",
-      productIds: ["onyx-003", "onyx-012", "onyx-004", "onyx-006"]
-    },
-    winter: {
-      key: "winter",
-      nameEn: "Winter",
-      nameHiLatin: "Sardi",
-      nameHi: "सर्दी",
-      fullLabel: "Winter – Sardi (सर्दी)",
-      shortLabel: "Winter · Sardi",
-      months: [11, 0],
-      monthsText: "Dec – Jan",
-      eyebrow: "Winter · Sardi (सर्दी) Edit",
-      heroSub: "Heavyweight 520 GSM double-hood fleece, tailored wool layers, and deep architectural warmth.",
-      desc: "Substantial double-hood pullovers, brushed wool headwear, and structured outerwear built for deep Sardi temperatures.",
-      ticker: "Winter · Sardi (सर्दी) Edit",
-      portrait: "assets/images/season-winter-portrait.webp?v=1",
-      portraitAlt: "Model wearing ONYX Winter Sardi double-hood hoodie beneath a charcoal wool overcoat",
-      productIds: ["onyx-002", "onyx-008", "onyx-014", "onyx-010"]
-    }
-  };
-
-  const SEASON_ORDER = ["spring", "summer", "autumn", "winter"];
-  let selectedSeasonKey = null; // null = Auto real-time month
-
-  function getAutoSeasonKey(dateObj = new Date()) {
-    const m = dateObj.getMonth();
-    const match = SEASON_ORDER.find((k) => SEASONS[k].months.includes(m));
-    return match || "winter";
-  }
-
-  function getActiveSeasonKey() {
-    return selectedSeasonKey && SEASONS[selectedSeasonKey] ? selectedSeasonKey : getAutoSeasonKey();
-  }
-
-  function getMonthYearLabel(dateObj = new Date()) {
-    return dateObj.toLocaleString("en-US", { month: "long", year: "numeric" }).toUpperCase();
-  }
-
-  // Brand-new Nano Banana seasonal hero lookbook slides (replaces previous homepage model slides)
-  const SEASONAL_HERO_SLIDES_MAP = {
-    winter: {
-      season: "winter",
-      type: "full",
-      src: "assets/images/season-winter.webp?v=1",
-      mobileSrc: "assets/images/season-winter-mobile.webp?v=1",
-      alt: "Model wearing ONYX Winter Sardi matte-black double-hood hoodie under long charcoal wool overcoat",
-      title: "Winter · Sardi (सर्दी)"
-    },
-    spring: {
-      season: "spring",
-      type: "portrait",
-      src: "assets/images/season-spring.webp?v=1",
-      alt: "Model wearing ONYX Spring Basant slate-silver overshirt over matte black tee",
-      title: "Spring · Basant (बसंत)"
-    },
-    summer: {
-      season: "summer",
-      type: "portrait",
-      src: "assets/images/season-summer.webp?v=1",
-      alt: "Model wearing ONYX Summer Garmi oversized charcoal tee with dark sunglasses",
-      title: "Summer · Garmi (गर्मी)"
-    },
-    autumn: {
-      season: "autumn",
-      type: "portrait",
-      src: "assets/images/season-autumn.webp?v=1",
-      alt: "Model wearing ONYX Autumn Patjhad stone-grey hoodie under matte-black overshirt",
-      title: "Autumn · Patjhad (पतझड़)"
-    }
-  };
-
-  function getOrderedHeroSlides(primarySeasonKey) {
-    const orderedKeys = [primarySeasonKey, ...SEASON_ORDER.filter((k) => k !== primarySeasonKey)];
-    return orderedKeys.map((k, idx) => ({
-      ...SEASONAL_HERO_SLIDES_MAP[k],
-      label: `0${idx + 1} / 04 · ${SEASONAL_HERO_SLIDES_MAP[k].title}`
-    }));
-  }
-
-  let activeHeroSlides = [];
-  let heroController = null;
+  const HERO_LOOKBOOK_SLIDES = [
+    { type: "full", src: "assets/images/season-winter.webp?v=1", mobileSrc: "assets/images/season-winter-mobile.webp?v=1", alt: "Model wearing ONYX matte black double-hood hoodie beneath structured charcoal wool overcoat", label: "01 / 04 · Quiet Monolith" },
+    { type: "portrait", src: "assets/images/season-spring.webp?v=1", alt: "Model wearing ONYX slate-silver poplin overshirt over matte black tee", label: "02 / 04 · Atelier Study" },
+    { type: "portrait", src: "assets/images/season-summer.webp?v=1", alt: "Model wearing ONYX oversized charcoal tee with smoked sunglasses", label: "03 / 04 · Matte Essentials" },
+    { type: "portrait", src: "assets/images/season-autumn.webp?v=1", alt: "Model wearing ONYX stone-grey hoodie layered under matte black overshirt", label: "04 / 04 · Urban Layer" }
+  ];
 
   const COLLECTION_LOOK_POOLS = {
     "Oversized T-Shirts": [
@@ -1273,27 +1146,14 @@
 
   let autoRotateTimers = [];
   let cardRotateTimers = [];
-  let cardStartTimers = [];
 
   function clearAutoRotators(scope = "all") {
     if (scope === "all") {
       autoRotateTimers.forEach((id) => clearInterval(id));
       autoRotateTimers = [];
-      heroController = null;
     }
-    cardStartTimers.forEach((id) => clearTimeout(id));
-    cardStartTimers = [];
     cardRotateTimers.forEach((id) => clearInterval(id));
     cardRotateTimers = [];
-  }
-
-  function getSeasonProducts(season) {
-    return season.productIds.map((id) => getProductById(id)).filter(Boolean);
-  }
-
-  function renderSeasonProductsGrid(season) {
-    const items = getSeasonProducts(season);
-    return items.map((p, i) => renderProductCard(p, `reveal-delay-${(i % 4) + 1}`)).join("");
   }
 
   /* ------------------------------------------------------------------------
@@ -1302,45 +1162,38 @@
   function renderHome() {
     const newArrivals = state.products.filter((p) => p.isNew);
     const bestSellers = state.products.filter((p) => p.isBestSeller).slice(0, 4);
-    const autoSeasonKey = getAutoSeasonKey();
-    const activeSeasonKey = getActiveSeasonKey();
-    const activeSeason = SEASONS[activeSeasonKey];
-    const autoSeason = SEASONS[autoSeasonKey];
-    const monthYear = getMonthYearLabel();
-    const isAuto = !selectedSeasonKey;
-    activeHeroSlides = getOrderedHeroSlides(activeSeasonKey);
 
     return `
-      <!-- Hero Section (New Nano Banana Seasonal Models · Auto-Ordered by Month) -->
+      <!-- Hero Section (Auto-Rotating Model & Campaign Showcase) -->
       <section class="hero" aria-label="ONYX Hero Campaign">
         <div class="hero-media" id="hero-slide-stage">
-          ${activeHeroSlides.map((s, idx) => s.type === "full" ? `
-            <div class="hero-slide-layer full-bleed ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}" data-hero-season="${esc(s.season)}">
+          ${HERO_LOOKBOOK_SLIDES.map((s, idx) => s.type === "full" ? `
+            <div class="hero-slide-layer full-bleed ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}">
               <picture>
                 <source media="(max-width: 680px)" srcset="${esc(s.mobileSrc)}" />
-                <img src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="${idx === 0 ? "high" : "auto"}" />
+                <img src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" />
               </picture>
             </div>
           ` : `
-            <div class="hero-slide-layer portrait-stage ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}" data-hero-season="${esc(s.season)}">
-              <img class="hero-bg-blur" src="${esc(s.src)}" alt="" aria-hidden="true" loading="${idx === 0 ? "eager" : "lazy"}" />
+            <div class="hero-slide-layer portrait-stage ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}">
+              <img class="hero-bg-blur" src="${esc(s.src)}" alt="" aria-hidden="true" loading="lazy" />
               <div class="hero-portrait-frame">
-                <img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="${idx === 0 ? "eager" : "lazy"}" />
+                <img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy" />
               </div>
             </div>
           `).join("")}
         </div>
         <div class="hero-vignette" aria-hidden="true"></div>
         <div class="hero-content">
-          <span class="eyebrow" id="hero-eyebrow">${esc(activeSeason.eyebrow)} &middot; ${esc(monthYear)}</span>
+          <span class="eyebrow">Collection 04 &middot; Quiet Monolith</span>
           <h1 class="hero-headline">
             <span class="line-clip"><span class="line-inner">Crafted For Those</span></span>
             <span class="line-clip"><span class="line-inner">Who Stand Apart.</span></span>
           </h1>
-          <p class="hero-sub" id="hero-sub">${esc(activeSeason.heroSub)}</p>
+          <p class="hero-sub">Luxury streetwear designed with timeless elegance.</p>
           <div class="hero-actions">
             <a href="#/shop" class="btn btn-solid btn-lg magnetic" data-cursor="SHOP">Shop Now</a>
-            <a href="#seasonal-edit" class="btn btn-outline btn-sm magnetic" id="hero-explore-btn">Explore Seasonal Edit</a>
+            <a href="#collections" class="btn btn-outline btn-sm magnetic" id="hero-explore-btn">Explore Collection</a>
           </div>
           <div class="hero-footer-strip">
             <button type="button" class="hero-film-btn magnetic" id="hero-play-film" data-cursor="PLAY">
@@ -1349,10 +1202,10 @@
               </span>
               Watch Campaign Film
             </button>
-            <div class="hero-slide-controls" aria-label="Seasonal lookbook slideshow controls">
-              <span class="hero-slide-caption" id="hero-slide-caption">${esc(activeHeroSlides[0].label)}</span>
+            <div class="hero-slide-controls" aria-label="Lookbook slideshow controls">
+              <span class="hero-slide-caption" id="hero-slide-caption">${esc(HERO_LOOKBOOK_SLIDES[0].label)}</span>
               <div class="hero-bars" id="hero-bars">
-                ${activeHeroSlides.map((s, idx) => `
+                ${HERO_LOOKBOOK_SLIDES.map((s, idx) => `
                   <button type="button" class="hero-bar-btn ${idx === 0 ? "active" : ""}" data-hero-dot="${idx}" aria-label="Show look ${idx + 1}: ${esc(s.label)}">
                     <span class="hero-bar-track"><span class="hero-bar-fill"></span></span>
                   </button>
@@ -1367,90 +1220,15 @@
       <div class="brand-band" aria-hidden="true">
         <div class="marquee-track">
           ${Array(2).fill(`
-            <span class="ticker-season-label">${esc(activeSeason.ticker)}</span>
             <span>320 GSM Organic Cotton</span>
             <span>520 GSM Loopback Fleece</span>
             <span>Grade 5 Brushed Titanium</span>
             <span>Full-Grain Italian Calfskin</span>
             <span>Complimentary Express Shipping Over ₹7,500</span>
+            <span>Numbered Studio Editions</span>
           `).join("")}
         </div>
       </div>
-
-      <!-- Automatic 4-Season System Showcase -->
-      <section class="section season-section" id="seasonal-edit" aria-label="Automatic Seasonal Collection">
-        <div class="container">
-          <div class="section-header reveal">
-            <div class="section-header-left">
-              <span class="eyebrow">Auto Season Engine &middot; Changes Every Month</span>
-              <h2 class="section-heading" id="season-section-heading">${esc(activeSeason.fullLabel)}</h2>
-            </div>
-            <span class="season-auto-badge" id="season-auto-badge">
-              <span class="season-auto-dot" aria-hidden="true"></span>
-              <span id="season-auto-text">${isAuto ? `AUTO · ${esc(monthYear)}` : `PREVIEW · ${esc(activeSeason.shortLabel.toUpperCase())}`}</span>
-            </span>
-          </div>
-
-          <div class="season-topbar reveal">
-            <div class="season-pills" role="tablist" aria-label="Preview seasons">
-              <button type="button" role="tab" class="season-pill ${isAuto ? "active" : ""}" data-season-pick="auto" aria-selected="${isAuto}">
-                Auto <span class="season-hi">(${esc(autoSeason.nameEn)})</span>
-              </button>
-              ${SEASON_ORDER.map((k) => {
-                const s = SEASONS[k];
-                const active = !isAuto && activeSeasonKey === k;
-                return `
-                  <button type="button" role="tab" class="season-pill ${active ? "active" : ""}" data-season-pick="${esc(k)}" aria-selected="${active}">
-                    ${esc(s.nameEn)} &middot; ${esc(s.nameHiLatin)} <span class="season-hi">(${esc(s.nameHi)})</span>
-                  </button>
-                `;
-              }).join("")}
-            </div>
-          </div>
-
-          <div class="season-layout reveal">
-            <div class="season-portrait-frame" data-cursor="SEASON">
-              <img class="season-portrait-img" id="season-portrait-img" src="${esc(activeSeason.portrait)}" alt="${esc(activeSeason.portraitAlt)}" />
-              <div class="season-portrait-scrim" aria-hidden="true"></div>
-              <div class="season-portrait-info">
-                <span class="season-months-tag" id="season-months-tag">${esc(activeSeason.monthsText)} &middot; ${esc(isAuto ? "ACTIVE NOW" : "PREVIEW")}</span>
-                <h3 class="season-title" id="season-card-title">${esc(activeSeason.nameEn)} &ndash; ${esc(activeSeason.nameHiLatin)}</h3>
-                <span class="season-hindi-sub" id="season-hindi-sub">${esc(activeSeason.nameHi)} &middot; Curated Seasonal Uniform</span>
-                <p class="season-desc" id="season-desc">${esc(activeSeason.desc)}</p>
-                <div style="margin-top:6px;">
-                  <a href="#/shop" class="btn btn-solid btn-sm magnetic">Shop ${esc(activeSeason.nameEn)} Edit</a>
-                </div>
-              </div>
-            </div>
-
-            <div class="season-glass-panel">
-              <div class="season-panel-head">
-                <div>
-                  <span class="eyebrow">Curated For The Climate</span>
-                  <h3 style="margin-top:6px; font-size:1.08rem; letter-spacing:0.1em; text-transform:uppercase;" id="season-panel-title">${esc(activeSeason.shortLabel)} Rotation</h3>
-                </div>
-                <span style="font-size:0.78rem; color:var(--text-muted);" id="season-live-note">Auto-detects current month (${esc(monthYear)})</span>
-              </div>
-
-              <div class="season-products-grid" id="season-products-grid">
-                ${renderSeasonProductsGrid(activeSeason)}
-              </div>
-
-              <div class="season-calendar-strip" aria-label="Yearly automatic season calendar">
-                ${SEASON_ORDER.map((k) => {
-                  const s = SEASONS[k];
-                  return `
-                    <button type="button" class="season-cal-item ${activeSeasonKey === k ? "active" : ""}" data-season-pick="${esc(k)}">
-                      <strong>${esc(s.nameEn)} &middot; ${esc(s.nameHiLatin)}</strong>
-                      <span>${esc(s.monthsText)} &middot; ${esc(s.nameHi)}</span>
-                    </button>
-                  `;
-                }).join("")}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
 
       <!-- Featured Collections -->
       <section class="section" id="collections">
@@ -1625,84 +1403,6 @@
     `;
   }
 
-  function applySeasonToHome(seasonChoice) {
-    if (seasonChoice === "auto") {
-      selectedSeasonKey = null;
-    } else if (SEASONS[seasonChoice]) {
-      selectedSeasonKey = seasonChoice;
-    }
-    const autoKey = getAutoSeasonKey();
-    const activeKey = getActiveSeasonKey();
-    const season = SEASONS[activeKey];
-    const isAuto = !selectedSeasonKey;
-    const monthYear = getMonthYearLabel();
-
-    // Update Hero eyebrow, subheadline, and active slide
-    const heroEyebrow = $("#hero-eyebrow");
-    const heroSub = $("#hero-sub");
-    if (heroEyebrow) heroEyebrow.textContent = `${season.eyebrow} · ${monthYear}`;
-    if (heroSub) heroSub.textContent = season.heroSub;
-    if (heroController && typeof heroController.jumpToSeason === "function") {
-      heroController.jumpToSeason(activeKey);
-    }
-
-    // Update marquee ticker seasonal phrase
-    $$(".ticker-season-label").forEach((el) => { el.textContent = season.ticker; });
-
-    // Update Seasonal Edit section header & badges
-    const secHead = $("#season-section-heading");
-    const autoText = $("#season-auto-text");
-    const monthsTag = $("#season-months-tag");
-    const cardTitle = $("#season-card-title");
-    const hindiSub = $("#season-hindi-sub");
-    const descEl = $("#season-desc");
-    const panelTitle = $("#season-panel-title");
-    const liveNote = $("#season-live-note");
-    const ctaBtn = $(".season-portrait-info a.btn");
-
-    if (secHead) secHead.textContent = season.fullLabel;
-    if (autoText) autoText.textContent = isAuto ? `AUTO · ${monthYear}` : `PREVIEW · ${season.shortLabel.toUpperCase()}`;
-    if (monthsTag) monthsTag.textContent = `${season.monthsText} · ${isAuto ? "ACTIVE NOW" : "PREVIEW"}`;
-    if (cardTitle) cardTitle.textContent = `${season.nameEn} – ${season.nameHiLatin}`;
-    if (hindiSub) hindiSub.textContent = `${season.nameHi} · Curated Seasonal Uniform`;
-    if (descEl) descEl.textContent = season.desc;
-    if (panelTitle) panelTitle.textContent = `${season.shortLabel} Rotation`;
-    if (liveNote) liveNote.textContent = isAuto
-      ? `Auto-detects current month (${monthYear})`
-      : `Previewing ${season.shortLabel} · Real month: ${SEASONS[autoKey].nameEn} (${monthYear})`;
-    if (ctaBtn) ctaBtn.textContent = `Shop ${season.nameEn} Edit`;
-
-    // Crossfade seasonal model portrait
-    const portrait = $("#season-portrait-img");
-    if (portrait && portrait.getAttribute("src") !== season.portrait) {
-      portrait.classList.add("swapping");
-      setTimeout(() => {
-        portrait.src = season.portrait;
-        portrait.alt = season.portraitAlt;
-        portrait.classList.remove("swapping");
-      }, 240);
-    }
-
-    // Update pills and calendar strip active states
-    $$(".season-pill[data-season-pick]").forEach((btn) => {
-      const pick = btn.dataset.seasonPick;
-      const isActive = pick === "auto" ? isAuto : (!isAuto && pick === activeKey);
-      btn.classList.toggle("active", isActive);
-      btn.setAttribute("aria-selected", String(isActive));
-    });
-    $$(".season-cal-item[data-season-pick]").forEach((btn) => {
-      btn.classList.toggle("active", btn.dataset.seasonPick === activeKey);
-    });
-
-    // Re-render curated seasonal products and ensure reveal + auto-rotators work immediately
-    const grid = $("#season-products-grid");
-    if (grid) {
-      grid.innerHTML = renderSeasonProductsGrid(season);
-      $$(".reveal", grid).forEach((el) => el.classList.add("in-view", "visible"));
-      bindCardAutoRotators(grid, false);
-    }
-  }
-
   function bindHome() {
     const play = $("#hero-play-film");
     if (play) play.addEventListener("click", openFilmModal);
@@ -1711,17 +1411,10 @@
     if (explore) {
       explore.addEventListener("click", (e) => {
         e.preventDefault();
-        const el = $("#seasonal-edit") || $("#collections");
+        const el = $("#collections");
         if (el) el.scrollIntoView({ behavior: "smooth" });
       });
     }
-
-    // Automatic 4-Season preview pill & calendar handlers
-    $$("[data-season-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        applySeasonToHome(btn.dataset.seasonPick);
-      });
-    });
 
     // Horizontal Carousel drag + arrow buttons
     const track = $("#arrivals-track");
@@ -1752,11 +1445,12 @@
   }
 
   function initHeroAndEditorialRotators() {
-    // 1. Hero 4-slide seasonal Nano Banana showcase with clickable progress bars
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // 1. Hero 5-slide auto-rotating showcase with clickable progress bars
     const slides = $$("[data-hero-slide]");
     const barBtns = $$("[data-hero-dot]");
     const capEl = $("#hero-slide-caption");
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
     if (slides.length > 1) {
       let heroIdx = 0;
       let heroTimer = null;
@@ -1768,15 +1462,15 @@
           b.classList.remove("active", "done");
           if (i < heroIdx) b.classList.add("done");
           else if (i === heroIdx) {
-            void b.offsetWidth;
+            void b.offsetWidth; // restart progress bar CSS animation
             b.classList.add("active");
           }
         });
-        if (capEl && activeHeroSlides[heroIdx]) {
+        if (capEl) {
           capEl.style.opacity = "0";
           setTimeout(() => {
-            if (capEl && activeHeroSlides[heroIdx]) {
-              capEl.textContent = activeHeroSlides[heroIdx].label;
+            if (capEl) {
+              capEl.textContent = HERO_LOOKBOOK_SLIDES[heroIdx].label;
               capEl.style.opacity = "1";
             }
           }, 220);
@@ -1784,20 +1478,9 @@
       };
 
       const startHeroTimer = () => {
-        if (reduced) return;
         clearInterval(heroTimer);
         heroTimer = setInterval(() => setHeroSlide(heroIdx + 1), 5200);
         autoRotateTimers.push(heroTimer);
-      };
-
-      heroController = {
-        jumpToSeason(seasonKey) {
-          const targetIdx = activeHeroSlides.findIndex((s) => s.season === seasonKey);
-          if (targetIdx >= 0) {
-            setHeroSlide(targetIdx);
-            startHeroTimer();
-          }
-        }
       };
 
       barBtns.forEach((btn) => {
@@ -1808,8 +1491,6 @@
       });
       startHeroTimer();
     }
-
-    if (reduced) return;
 
     // 2. Featured Collection Cards — staggered smooth crossfade across category mockups
     $$("[data-col-pool]").forEach((card, cardIdx) => {
@@ -1854,8 +1535,8 @@
     }
   }
 
-  function bindCardAutoRotators(scope = document, resetAll = true) {
-    if (resetAll) clearAutoRotators("cards");
+  function bindCardAutoRotators(scope = document) {
+    clearAutoRotators("cards");
     if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
 
     $$(".product-card.has-auto-mockups", scope).forEach((card, cardIdx) => {
@@ -1882,7 +1563,8 @@
         }, 4200 + (cardIdx % 4) * 520);
         cardRotateTimers.push(intervalId);
       }, (cardIdx % 5) * 650);
-      cardStartTimers.push(startTimer);
+      // Track initial delay timer safely via clearTimeout-friendly no-op? Keep fast clean check via document.body.contains
+      void startTimer;
     });
   }
 
@@ -3495,6 +3177,275 @@
   }
 
   /* ------------------------------------------------------------------------
+     Automatic Ambient Seasonal Weather Overlay (Zero UI Clutter)
+     Dec–Jan: Soft Snow | Feb–Apr: Floating Petals | May–Jun: Sunlit Dust Motes
+     Jul–Aug: Light Rain | Sep–Nov: Red & Yellow Falling Leaves
+     (Optional URL preview: ?fx=snow | autumn | rain | spring | summer | off)
+     ------------------------------------------------------------------------ */
+  function detectAmbientFXMode() {
+    const valid = ["snow", "autumn", "rain", "spring", "summer", "off"];
+    try {
+      const searchFx = new URLSearchParams(window.location.search).get("fx");
+      if (searchFx && valid.includes(searchFx.toLowerCase())) return searchFx.toLowerCase();
+      const hashQ = (window.location.hash || "").split("?")[1] || "";
+      const hashFx = new URLSearchParams(hashQ).get("fx");
+      if (hashFx && valid.includes(hashFx.toLowerCase())) return hashFx.toLowerCase();
+    } catch { /* ignore */ }
+    const m = new Date().getMonth(); // 0=Jan ... 11=Dec
+    if (m === 11 || m === 0) return "snow";
+    if (m >= 1 && m <= 3) return "spring";
+    if (m === 4 || m === 5) return "summer";
+    if (m === 6 || m === 7) return "rain";
+    return "autumn"; // Sep–Nov (8, 9, 10)
+  }
+
+  function initAmbientSeasonFX() {
+    const canvas = $("#season-fx-canvas");
+    if (!canvas) return;
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const mode = detectAmbientFXMode();
+    if (mode === "off") return;
+
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+
+    let width = 0;
+    let height = 0;
+    let dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let particles = [];
+    let rafId = null;
+
+    const isMobile = () => window.innerWidth < 720;
+
+    function resize() {
+      width = window.innerWidth;
+      height = window.innerHeight;
+      dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.floor(width * dpr);
+      canvas.height = Math.floor(height * dpr);
+      canvas.style.width = `${width}px`;
+      canvas.style.height = `${height}px`;
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    }
+
+    const LEAF_COLORS = [
+      "rgba(196, 56, 42, 0.78)",   // autumn crimson red
+      "rgba(210, 82, 40, 0.76)",   // burnt rust-red
+      "rgba(222, 162, 48, 0.78)",  // golden yellow
+      "rgba(232, 198, 86, 0.74)",  // soft autumn yellow
+      "rgba(170, 40, 36, 0.72)"    // deep wine red
+    ];
+    const PETAL_COLORS = [
+      "rgba(242, 238, 234, 0.42)",
+      "rgba(236, 218, 216, 0.36)",
+      "rgba(255, 250, 246, 0.32)"
+    ];
+
+    function makeParticle(randomY = false) {
+      if (mode === "snow") {
+        const size = 1.2 + Math.random() * 2.8;
+        return {
+          x: Math.random() * width,
+          y: randomY ? Math.random() * height : -12 - Math.random() * 40,
+          r: size,
+          vy: 0.38 + Math.random() * 0.92 + size * 0.12,
+          vx: (Math.random() - 0.5) * 0.35,
+          swayAmp: 0.25 + Math.random() * 0.75,
+          swayFreq: 0.008 + Math.random() * 0.015,
+          phase: Math.random() * Math.PI * 2,
+          alpha: 0.28 + Math.random() * 0.52
+        };
+      }
+      if (mode === "rain") {
+        const len = 14 + Math.random() * 22;
+        return {
+          x: Math.random() * (width + 180) - 90,
+          y: randomY ? Math.random() * height : -len - Math.random() * 80,
+          len,
+          vy: 7.5 + Math.random() * 6.5,
+          vx: -1.6 - Math.random() * 0.9,
+          width: 0.7 + Math.random() * 0.65,
+          alpha: 0.12 + Math.random() * 0.22
+        };
+      }
+      if (mode === "autumn") {
+        return {
+          x: Math.random() * (width + 120) - 60,
+          y: randomY ? Math.random() * height : -28 - Math.random() * 90,
+          size: 6 + Math.random() * 8.5,
+          vy: 0.65 + Math.random() * 0.95,
+          vx: 0.15 + Math.random() * 0.55,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.032,
+          flip: Math.random() * Math.PI * 2,
+          flipSpeed: 0.018 + Math.random() * 0.028,
+          swayAmp: 0.55 + Math.random() * 1.15,
+          swayFreq: 0.012 + Math.random() * 0.016,
+          phase: Math.random() * Math.PI * 2,
+          color: LEAF_COLORS[Math.floor(Math.random() * LEAF_COLORS.length)]
+        };
+      }
+      if (mode === "spring") {
+        return {
+          x: Math.random() * (width + 80) - 40,
+          y: randomY ? Math.random() * height : -20 - Math.random() * 60,
+          size: 4 + Math.random() * 5.2,
+          vy: 0.35 + Math.random() * 0.55,
+          vx: 0.2 + Math.random() * 0.45,
+          rot: Math.random() * Math.PI * 2,
+          rotSpeed: (Math.random() - 0.5) * 0.025,
+          flip: Math.random() * Math.PI * 2,
+          flipSpeed: 0.015 + Math.random() * 0.02,
+          swayAmp: 0.4 + Math.random() * 0.9,
+          swayFreq: 0.01 + Math.random() * 0.012,
+          phase: Math.random() * Math.PI * 2,
+          color: PETAL_COLORS[Math.floor(Math.random() * PETAL_COLORS.length)]
+        };
+      }
+      // summer: ultra-subtle slow floating dust motes
+      return {
+        x: Math.random() * width,
+        y: randomY ? Math.random() * height : height + 10,
+        r: 0.8 + Math.random() * 1.8,
+        vy: -(0.14 + Math.random() * 0.32),
+        vx: (Math.random() - 0.5) * 0.22,
+        phase: Math.random() * Math.PI * 2,
+        alpha: 0.1 + Math.random() * 0.2
+      };
+    }
+
+    function seedParticles() {
+      const counts = {
+        snow: isMobile() ? 34 : 58,
+        rain: isMobile() ? 42 : 76,
+        autumn: isMobile() ? 13 : 22,
+        spring: isMobile() ? 14 : 24,
+        summer: isMobile() ? 16 : 28
+      };
+      particles = Array.from({ length: counts[mode] || 40 }, () => makeParticle(true));
+    }
+
+    function drawLeaf(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      const tilt = Math.max(0.24, Math.abs(Math.cos(p.flip)));
+      ctx.scale(1, tilt);
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      const s = p.size;
+      ctx.moveTo(0, -s);
+      ctx.bezierCurveTo(s * 0.78, -s * 0.38, s * 0.68, s * 0.58, 0, s);
+      ctx.bezierCurveTo(-s * 0.68, s * 0.58, -s * 0.78, -s * 0.38, 0, -s);
+      ctx.fill();
+      ctx.strokeStyle = "rgba(255, 232, 200, 0.22)";
+      ctx.lineWidth = 0.6;
+      ctx.beginPath();
+      ctx.moveTo(0, -s * 0.78);
+      ctx.lineTo(0, s * 0.82);
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawPetal(p) {
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate(p.rot);
+      ctx.scale(1, Math.max(0.32, Math.abs(Math.cos(p.flip))));
+      ctx.fillStyle = p.color;
+      ctx.beginPath();
+      ctx.ellipse(0, 0, p.size * 0.9, p.size * 0.5, 0, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.restore();
+    }
+
+    let tick = 0;
+    function frame() {
+      if (document.hidden) {
+        rafId = requestAnimationFrame(frame);
+        return;
+      }
+      tick += 1;
+      ctx.clearRect(0, 0, width, height);
+
+      for (let i = 0; i < particles.length; i += 1) {
+        const p = particles[i];
+
+        if (mode === "snow") {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
+          const grad = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 1.9);
+          grad.addColorStop(0, `rgba(255, 255, 255, ${p.alpha})`);
+          grad.addColorStop(0.55, `rgba(220, 224, 232, ${(p.alpha * 0.45).toFixed(3)})`);
+          grad.addColorStop(1, "rgba(255, 255, 255, 0)");
+          ctx.fillStyle = grad;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r * 1.9, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.y > height + 16 || p.x < -20 || p.x > width + 20) {
+            particles[i] = makeParticle(false);
+          }
+        } else if (mode === "rain") {
+          p.x += p.vx;
+          p.y += p.vy;
+          const grad = ctx.createLinearGradient(p.x, p.y, p.x - p.vx * 2.2, p.y - p.len);
+          grad.addColorStop(0, `rgba(225, 232, 244, ${p.alpha})`);
+          grad.addColorStop(1, "rgba(225, 232, 244, 0)");
+          ctx.strokeStyle = grad;
+          ctx.lineWidth = p.width;
+          ctx.lineCap = "round";
+          ctx.beginPath();
+          ctx.moveTo(p.x, p.y);
+          ctx.lineTo(p.x - p.vx * 2.2, p.y - p.len);
+          ctx.stroke();
+          if (p.y > height + 30 || p.x < -100) {
+            particles[i] = makeParticle(false);
+          }
+        } else if (mode === "autumn") {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
+          p.rot += p.rotSpeed;
+          p.flip += p.flipSpeed;
+          drawLeaf(p);
+          if (p.y > height + 36 || p.x > width + 80 || p.x < -80) {
+            particles[i] = makeParticle(false);
+          }
+        } else if (mode === "spring") {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(tick * p.swayFreq + p.phase) * p.swayAmp;
+          p.rot += p.rotSpeed;
+          p.flip += p.flipSpeed;
+          drawPetal(p);
+          if (p.y > height + 24 || p.x > width + 60 || p.x < -60) {
+            particles[i] = makeParticle(false);
+          }
+        } else {
+          p.y += p.vy;
+          p.x += p.vx + Math.sin(tick * 0.008 + p.phase) * 0.16;
+          const pulse = p.alpha * (0.65 + 0.35 * Math.sin(tick * 0.02 + p.phase));
+          ctx.fillStyle = `rgba(240, 236, 224, ${pulse.toFixed(3)})`;
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+          if (p.y < -12 || p.x < -20 || p.x > width + 20) {
+            particles[i] = makeParticle(false);
+          }
+        }
+      }
+      rafId = requestAnimationFrame(frame);
+    }
+
+    resize();
+    seedParticles();
+    window.addEventListener("resize", () => {
+      resize();
+      seedParticles();
+    }, { passive: true });
+    rafId = requestAnimationFrame(frame);
+    void rafId;
+  }
+
+  /* ------------------------------------------------------------------------
      Boot
      ------------------------------------------------------------------------ */
   function init() {
@@ -3505,6 +3456,7 @@
     bindGlobalEvents();
     renderView();
     runLoader();
+    initAmbientSeasonFX();
   }
 
   if (document.readyState === "loading") {
