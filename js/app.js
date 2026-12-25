@@ -2893,8 +2893,8 @@
                 const x = 44 + i * 96;
                 return `
                   <rect x="${x}" y="${180 - bh}" width="48" height="${bh}" rx="6" fill="${i === 5 ? "#FFFFFF" : "#3A3A3A"}" />
-                  <text x="${x + 24}" y="204" text-anchor="middle" fill="#8E8E8E" font-size="11" font-family="Inter">${d.month}</text>
-                  <text x="${x + 24}" y="${172 - bh}" text-anchor="middle" fill="#C7C7C7" font-size="10" font-family="Inter">${(d.value / 100000).toFixed(1)}L</text>
+                  <text x="${x + 24}" y="204" text-anchor="middle" fill="#8E8E8E" font-size="11" font-family="Manrope">${d.month}</text>
+                  <text x="${x + 24}" y="${172 - bh}" text-anchor="middle" fill="#C7C7C7" font-size="10" font-family="Manrope">${(d.value / 100000).toFixed(1)}L</text>
                 `;
               }).join("")}
             </svg>
