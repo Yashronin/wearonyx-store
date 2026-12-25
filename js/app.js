@@ -2382,8 +2382,8 @@
                   <path d="M120 0 L240 240" fill="none" stroke="#2D2D2D" stroke-width="3"/>
                   <circle cx="300" cy="120" r="32" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)"/>
                   <circle cx="300" cy="120" r="7" fill="#FFFFFF"/>
-                  <text x="300" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="11" letter-spacing="3">ONYX ATELIER · FORT, MUMBAI</text>
-                  <text x="300" y="190" text-anchor="middle" fill="#8E8E8E" font-family="Inter, sans-serif" font-size="10">18.9281° N, 72.8321° E</text>
+                  <text x="300" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Archivo, sans-serif" font-size="11" letter-spacing="3">ONYX ATELIER · FORT, MUMBAI</text>
+                  <text x="300" y="190" text-anchor="middle" fill="#8E8E8E" font-family="Manrope, sans-serif" font-size="10">18.9281° N, 72.8321° E</text>
                 </svg>
                 <div style="padding:14px 20px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border);">
                   <span style="font-size:0.82rem; color:var(--text-secondary);">Kala Ghoda Art Precinct</span>
