@@ -7,7 +7,7 @@
   "use strict";
 
   const DATA = window.ONYX_DATA;
-  const STORE_KEY = "onyx_atelier_state_v1";
+  const STORE_KEY = "onyx_atelier_state_v2";
 
   /* ------------------------------------------------------------------------
      State Management & Persistence
@@ -45,10 +45,12 @@
 
   function loadState() {
     try {
-      const raw = localStorage.getItem(STORE_KEY);
+      const raw = localStorage.getItem(STORE_KEY) || localStorage.getItem("onyx_atelier_state_v1");
       if (!raw) return defaultState;
       const parsed = JSON.parse(raw);
-      return { ...defaultState, ...parsed };
+      // Always pull latest catalog photography URLs from DATA.products so updates show instantly
+      const freshProducts = JSON.parse(JSON.stringify(DATA.products));
+      return { ...defaultState, ...parsed, products: freshProducts };
     } catch {
       return defaultState;
     }
@@ -276,13 +278,16 @@
         if (labeled && labeled.dataset.cursor) {
           ring.classList.add("has-label");
           ring.classList.remove("hovered");
+          dot.classList.add("has-label");
           label.textContent = labeled.dataset.cursor;
         } else if (interactive) {
           ring.classList.remove("has-label");
           ring.classList.add("hovered");
+          dot.classList.remove("has-label");
           label.textContent = "";
         } else {
           ring.classList.remove("has-label", "hovered");
+          dot.classList.remove("has-label");
           label.textContent = "";
         }
       }
