@@ -252,6 +252,7 @@
     const finePointer = window.matchMedia("(pointer: fine)").matches;
     if (finePointer && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
       document.body.classList.add("has-cursor");
+      const glow = $("#cursor-glow");
       const ring = $("#cursor-ring");
       const dot = $("#cursor-dot");
       const label = $("#cursor-label");
@@ -259,17 +260,38 @@
       let my = window.innerHeight / 2;
       let rx = mx;
       let ry = my;
+      let gx = mx;
+      let gy = my;
       let hasMoved = false;
+
+      const GLOW_CARDS = ".product-media, .collection-card, .surface-card, .stat-card, .review-card, .journal-card, .choice-card, .filter-sidebar, .delivery-box";
 
       function showCursor() {
         if (!hasMoved) return;
         ring.classList.add("visible");
         dot.classList.add("visible");
+        if (glow) glow.classList.add("visible");
+      }
+
+      function hideCursor() {
+        ring.classList.remove("visible");
+        dot.classList.remove("visible");
+        if (glow) glow.classList.remove("visible");
+      }
+
+      function updateSpotlight(el, clientX, clientY) {
+        if (!el || typeof el.closest !== "function") return;
+        const card = el.closest(GLOW_CARDS);
+        if (!card) return;
+        const r = card.getBoundingClientRect();
+        card.style.setProperty("--mx", `${(clientX - r.left).toFixed(1)}px`);
+        card.style.setProperty("--my", `${(clientY - r.top).toFixed(1)}px`);
       }
 
       function updateHoverTarget(el) {
         if (!el || typeof el.closest !== "function") {
           ring.classList.remove("has-label", "hovered");
+          dot.classList.remove("has-label");
           label.textContent = "";
           return;
         }
@@ -300,10 +322,13 @@
           hasMoved = true;
           rx = mx;
           ry = my;
+          gx = mx;
+          gy = my;
         }
         showCursor();
         dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
         updateHoverTarget(e.target);
+        updateSpotlight(e.target, mx, my);
       }
 
       document.addEventListener("pointermove", onMove, { passive: true });
@@ -312,33 +337,34 @@
       document.addEventListener("pointerdown", () => { showCursor(); ring.classList.add("pressed"); }, { passive: true });
       document.addEventListener("pointerup", () => ring.classList.remove("pressed"), { passive: true });
 
-      // Never let scrolling or trackpad wheel hide the cursor; refresh hovered state underneath it
+      // Never let scrolling or trackpad wheel hide the cursor; refresh hovered state & spotlight underneath it
       const keepVisibleOnScroll = () => {
         if (!hasMoved) return;
         showCursor();
         dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-        updateHoverTarget(document.elementFromPoint(mx, my));
+        const under = document.elementFromPoint(mx, my);
+        updateHoverTarget(under);
+        updateSpotlight(under, mx, my);
       };
       window.addEventListener("wheel", keepVisibleOnScroll, { passive: true });
       window.addEventListener("scroll", keepVisibleOnScroll, { passive: true });
 
       // Only hide when pointer genuinely exits the browser viewport (not during scroll)
       document.documentElement.addEventListener("pointerleave", (e) => {
-        if (e.relatedTarget === null && !e.buttons) {
-          ring.classList.remove("visible");
-          dot.classList.remove("visible");
-        }
+        if (e.relatedTarget === null && !e.buttons) hideCursor();
       });
-      window.addEventListener("blur", () => {
-        ring.classList.remove("visible");
-        dot.classList.remove("visible");
-      });
+      window.addEventListener("blur", hideCursor);
       window.addEventListener("focus", showCursor);
 
       function tick() {
         rx += (mx - rx) * 0.18;
         ry += (my - ry) * 0.18;
         ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
+        if (glow) {
+          gx += (mx - gx) * 0.11;
+          gy += (my - gy) * 0.11;
+          glow.style.transform = `translate3d(${gx}px, ${gy}px, 0)`;
+        }
         requestAnimationFrame(tick);
       }
       requestAnimationFrame(tick);
