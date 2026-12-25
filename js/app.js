@@ -1100,10 +1100,58 @@
      Auto-Rotation Lookbook & Mockup Pools
      ------------------------------------------------------------------------ */
   const HERO_LOOKBOOK_SLIDES = [
-    { type: "full", src: "assets/images/season-winter.webp?v=1", mobileSrc: "assets/images/season-winter-mobile.webp?v=1", alt: "Model wearing ONYX matte black double-hood hoodie beneath structured charcoal wool overcoat", label: "01 / 04 · Quiet Monolith" },
-    { type: "portrait", src: "assets/images/season-spring.webp?v=1", alt: "Model wearing ONYX slate-silver poplin overshirt over matte black tee", label: "02 / 04 · Atelier Study" },
-    { type: "portrait", src: "assets/images/season-summer.webp?v=1", alt: "Model wearing ONYX oversized charcoal tee with smoked sunglasses", label: "03 / 04 · Matte Essentials" },
-    { type: "portrait", src: "assets/images/season-autumn.webp?v=1", alt: "Model wearing ONYX stone-grey hoodie layered under matte black overshirt", label: "04 / 04 · Urban Layer" }
+    {
+      idx: "01",
+      name: "Monolith Print Hoodie",
+      label: "01 / 04 · Monolith Print Hoodie",
+      thought: "Built for cold nights. Silence wears heavier.",
+      spec: "520 GSM Loopback Fleece · Metallic Fracture Print",
+      src: "assets/images/winter-ad-hoodie.webp?v=1",
+      alt: "Model in dark concrete tunnel wearing ONYX oversized black hoodie with silver fractured monolith back print",
+      align: "left",
+      pos: "66% 18%",
+      href: "#/shop?category=Premium%20Hoodies",
+      cta: "Explore Hoodie"
+    },
+    {
+      idx: "02",
+      name: "Contour Print Puffer",
+      label: "02 / 04 · Contour Print Puffer",
+      thought: "Armor against winter. Cold never gets inside.",
+      spec: "Matte Ballistic Nylon · Topographic Silver Print",
+      src: "assets/images/winter-ad-puffer.webp?v=1",
+      alt: "Female model in slate concrete gallery wearing matte black puffer jacket with silver contour sleeve print",
+      align: "right",
+      pos: "34% 16%",
+      href: "#/shop",
+      cta: "Explore Outerwear"
+    },
+    {
+      idx: "03",
+      name: "Eclipse Print Crewneck",
+      label: "03 / 04 · Eclipse Print Crewneck",
+      thought: "Worn in darkness. Every fracture speaks quiet.",
+      spec: "Heavy Washed Ash Cotton · Cracked Eclipse Ink",
+      src: "assets/images/winter-ad-crewneck.webp?v=1",
+      alt: "Model in steel concrete atrium wearing charcoal oversized crewneck with cracked eclipse chest print",
+      align: "left",
+      pos: "64% 16%",
+      href: "#/shop?category=Premium%20Hoodies",
+      cta: "Explore Crewneck"
+    },
+    {
+      idx: "04",
+      name: "Sculpted Print Overcoat",
+      label: "04 / 04 · Sculpted Print Overcoat",
+      thought: "Outlive the frost. Walk like dead winter.",
+      spec: "Heavyweight Charcoal Wool · Tonal Sweep Print",
+      src: "assets/images/winter-ad-overcoat.webp?v=1",
+      alt: "Model on misty winter rooftop wearing long tailored charcoal overcoat with sculptural silver back print",
+      align: "right",
+      pos: "30% 14%",
+      href: "#/shop",
+      cta: "Explore Collection"
+    }
   ];
 
   const COLLECTION_LOOK_POOLS = {
@@ -1164,53 +1212,42 @@
     const bestSellers = state.products.filter((p) => p.isBestSeller).slice(0, 4);
 
     return `
-      <!-- Hero Section (Auto-Rotating Model & Campaign Showcase) -->
-      <section class="hero" aria-label="ONYX Hero Campaign">
+      <!-- Hero Section (4 Full-Screen Winter Print Ads — Auto-Rotating Top Poster) -->
+      <section class="hero hero-campaign" aria-label="ONYX Hero Campaign">
         <div class="hero-media" id="hero-slide-stage">
-          ${HERO_LOOKBOOK_SLIDES.map((s, idx) => s.type === "full" ? `
-            <div class="hero-slide-layer full-bleed ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}">
-              <picture>
-                <source media="(max-width: 680px)" srcset="${esc(s.mobileSrc)}" />
-                <img src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" />
-              </picture>
-            </div>
-          ` : `
-            <div class="hero-slide-layer portrait-stage ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}">
-              <img class="hero-bg-blur" src="${esc(s.src)}" alt="" aria-hidden="true" loading="lazy" />
-              <div class="hero-portrait-frame">
-                <img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy" />
+          ${HERO_LOOKBOOK_SLIDES.map((s, idx) => `
+            <article class="hero-ad-slide align-${s.align} ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}" data-cursor="VIEW">
+              <img class="hero-ad-img" src="${esc(s.src)}" alt="${esc(s.alt)}" style="object-position:${s.pos};" ${idx === 0 ? 'fetchpriority="high"' : 'loading="lazy"'} />
+              <div class="hero-ad-scrim" aria-hidden="true"></div>
+              <div class="hero-ad-copy">
+                <span class="eyebrow">${s.idx} / 04 &middot; ${esc(s.name)}</span>
+                ${idx === 0
+                  ? `<h1 class="hero-ad-thought">${esc(s.thought)}</h1>`
+                  : `<h2 class="hero-ad-thought">${esc(s.thought)}</h2>`}
+                <p class="hero-ad-spec">${esc(s.spec)}</p>
+                <div class="hero-ad-actions">
+                  <a href="${s.href}" class="btn btn-solid btn-lg magnetic" data-cursor="SHOP">${esc(s.cta)}</a>
+                  <a href="#collections" class="btn btn-outline btn-sm magnetic" ${idx === 0 ? 'id="hero-explore-btn"' : 'data-scroll-collections'}>Explore Collection</a>
+                </div>
               </div>
-            </div>
+            </article>
           `).join("")}
         </div>
-        <div class="hero-vignette" aria-hidden="true"></div>
-        <div class="hero-content">
-          <span class="eyebrow">Collection 04 &middot; Quiet Monolith</span>
-          <h1 class="hero-headline">
-            <span class="line-clip"><span class="line-inner">Crafted For Those</span></span>
-            <span class="line-clip"><span class="line-inner">Who Stand Apart.</span></span>
-          </h1>
-          <p class="hero-sub">Luxury streetwear designed with timeless elegance.</p>
-          <div class="hero-actions">
-            <a href="#/shop" class="btn btn-solid btn-lg magnetic" data-cursor="SHOP">Shop Now</a>
-            <a href="#collections" class="btn btn-outline btn-sm magnetic" id="hero-explore-btn">Explore Collection</a>
-          </div>
-          <div class="hero-footer-strip">
-            <button type="button" class="hero-film-btn magnetic" id="hero-play-film" data-cursor="PLAY">
-              <span class="play-circle" aria-hidden="true">
-                <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor"><polygon points="5,3 13,8 5,13"/></svg>
-              </span>
-              Watch Campaign Film
-            </button>
-            <div class="hero-slide-controls" aria-label="Lookbook slideshow controls">
-              <span class="hero-slide-caption" id="hero-slide-caption">${esc(HERO_LOOKBOOK_SLIDES[0].label)}</span>
-              <div class="hero-bars" id="hero-bars">
-                ${HERO_LOOKBOOK_SLIDES.map((s, idx) => `
-                  <button type="button" class="hero-bar-btn ${idx === 0 ? "active" : ""}" data-hero-dot="${idx}" aria-label="Show look ${idx + 1}: ${esc(s.label)}">
-                    <span class="hero-bar-track"><span class="hero-bar-fill"></span></span>
-                  </button>
-                `).join("")}
-              </div>
+        <div class="hero-footer-strip hero-footer-pinned">
+          <button type="button" class="hero-film-btn magnetic" id="hero-play-film" data-cursor="PLAY">
+            <span class="play-circle" aria-hidden="true">
+              <svg viewBox="0 0 16 16" width="11" height="11" fill="currentColor"><polygon points="5,3 13,8 5,13"/></svg>
+            </span>
+            Watch Campaign Film
+          </button>
+          <div class="hero-slide-controls" aria-label="Campaign slideshow controls">
+            <span class="hero-slide-caption" id="hero-slide-caption">${esc(HERO_LOOKBOOK_SLIDES[0].label)}</span>
+            <div class="hero-bars" id="hero-bars">
+              ${HERO_LOOKBOOK_SLIDES.map((s, idx) => `
+                <button type="button" class="hero-bar-btn ${idx === 0 ? "active" : ""}" data-hero-dot="${idx}" aria-label="Show ad ${idx + 1}: ${esc(s.label)}">
+                  <span class="hero-bar-track"><span class="hero-bar-fill"></span></span>
+                </button>
+              `).join("")}
             </div>
           </div>
         </div>
@@ -1229,73 +1266,6 @@
           `).join("")}
         </div>
       </div>
-
-      <!-- Full-Screen Winter Print Campaign Ads (Canva Generated HD 16:9) -->
-      <section class="winter-campaign-ads" id="winter-campaign-ads" aria-label="Winter Print Campaign">
-        ${[
-          {
-            idx: "01",
-            name: "Monolith Print Hoodie",
-            thought: "Built for cold nights. Silence wears heavier.",
-            spec: "520 GSM Loopback Fleece · Metallic Fracture Print",
-            img: "assets/images/winter-ad-hoodie.webp?v=1",
-            alt: "Model in dark concrete tunnel wearing ONYX oversized black hoodie with silver fractured monolith back print",
-            align: "left",
-            pos: "66% 18%",
-            href: "#/shop?category=Premium%20Hoodies",
-            cta: "Explore Hoodie"
-          },
-          {
-            idx: "02",
-            name: "Contour Print Puffer",
-            thought: "Armor against winter. Cold never gets inside.",
-            spec: "Matte Ballistic Nylon · Topographic Silver Print",
-            img: "assets/images/winter-ad-puffer.webp?v=1",
-            alt: "Female model in slate concrete gallery wearing matte black puffer jacket with silver contour sleeve print",
-            align: "right",
-            pos: "34% 16%",
-            href: "#/shop",
-            cta: "Explore Outerwear"
-          },
-          {
-            idx: "03",
-            name: "Eclipse Print Crewneck",
-            thought: "Worn in darkness. Every fracture speaks quiet.",
-            spec: "Heavy Washed Ash Cotton · Cracked Eclipse Ink",
-            img: "assets/images/winter-ad-crewneck.webp?v=1",
-            alt: "Model in steel concrete atrium wearing charcoal oversized crewneck with cracked eclipse chest print",
-            align: "left",
-            pos: "64% 16%",
-            href: "#/shop?category=Premium%20Hoodies",
-            cta: "Explore Crewneck"
-          },
-          {
-            idx: "04",
-            name: "Sculpted Print Overcoat",
-            thought: "Outlive the frost. Walk like dead winter.",
-            spec: "Heavyweight Charcoal Wool · Tonal Sweep Print",
-            img: "assets/images/winter-ad-overcoat.webp?v=1",
-            alt: "Model on misty winter rooftop wearing long tailored charcoal overcoat with sculptural silver back print",
-            align: "right",
-            pos: "30% 14%",
-            href: "#/shop",
-            cta: "Explore Collection"
-          }
-        ].map((ad) => `
-          <article class="winter-ad-band align-${ad.align} reveal" data-cursor="VIEW">
-            <img class="winter-ad-img" src="${esc(ad.img)}" alt="${esc(ad.alt)}" style="object-position:${ad.pos};" loading="lazy" />
-            <div class="winter-ad-scrim" aria-hidden="true"></div>
-            <div class="winter-ad-content">
-              <span class="eyebrow">${ad.idx} / 04 &middot; ${esc(ad.name)}</span>
-              <h2 class="winter-ad-thought">${esc(ad.thought)}</h2>
-              <p class="winter-ad-spec">${esc(ad.spec)}</p>
-              <div class="winter-ad-actions">
-                <a href="${ad.href}" class="btn btn-solid btn-md magnetic">${esc(ad.cta)}</a>
-              </div>
-            </div>
-          </article>
-        `).join("")}
-      </section>
 
       <!-- Featured Collections -->
       <section class="section" id="collections">
@@ -1474,14 +1444,13 @@
     const play = $("#hero-play-film");
     if (play) play.addEventListener("click", openFilmModal);
 
-    const explore = $("#hero-explore-btn");
-    if (explore) {
-      explore.addEventListener("click", (e) => {
+    $$("#hero-explore-btn, [data-scroll-collections]").forEach((btn) => {
+      btn.addEventListener("click", (e) => {
         e.preventDefault();
         const el = $("#collections");
         if (el) el.scrollIntoView({ behavior: "smooth" });
       });
-    }
+    });
 
     // Horizontal Carousel drag + arrow buttons
     const track = $("#arrivals-track");
