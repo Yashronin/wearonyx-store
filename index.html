@@ -30,7 +30,7 @@
 
   <!-- Critical hero preload for optimal LCP -->
   <link rel="preload" as="image" href="assets/images/season-winter.webp?v=1" fetchpriority="high" />
-  <link rel="stylesheet" href="css/styles.css?v=12" />
+  <link rel="stylesheet" href="css/styles.css?v=13" />
 
   <!-- Favicon (unique sliced obsidian monolith mark — pure white & silver-gray) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230B0B0B'/%3E%3Cpath d='M12 14 H39 L30 25 H23 V36 L12 45 Z' fill='%23FFFFFF'/%3E%3Cpath d='M52 50 H25 L34 39 H41 V28 L52 19 Z' fill='%23FFFFFF'/%3E%3Cpath d='M45 14 H52 L19 50 H12 Z' fill='%23B8B8BE'/%3E%3C/svg%3E" />
@@ -136,11 +136,13 @@
 
       <a href="#/home" class="brand-logo magnetic" id="brand-logo" aria-label="ONYX Home">
         <svg class="brand-mark" viewBox="0 0 48 48" width="26" height="26" aria-hidden="true">
-          <path d="M6 8 H30 L22 18 H15 V28 L6 36 Z" fill="currentColor" />
-          <path d="M42 40 H18 L26 30 H33 V20 L42 12 Z" fill="currentColor" />
-          <path d="M35 8 H41 L13 40 H7 Z" fill="#B8B8BE" />
+          <path class="mark-half-a" d="M6 8 H30 L22 18 H15 V28 L6 36 Z" fill="currentColor" />
+          <path class="mark-half-b" d="M42 40 H18 L26 30 H33 V20 L42 12 Z" fill="currentColor" />
+          <path class="mark-slash" d="M35 8 H41 L13 40 H7 Z" fill="#B8B8BE" />
         </svg>
-        <span class="brand-word">ONYX</span>
+        <span class="brand-word brand-word-anim" aria-label="ONYX">
+          <span aria-hidden="true">O</span><span aria-hidden="true">N</span><span aria-hidden="true">Y</span><span aria-hidden="true">X</span>
+        </span>
       </a>
 
       <nav class="primary-nav" aria-label="Primary Navigation">
@@ -234,11 +236,13 @@
         <div class="footer-brand-col">
           <a href="#/home" class="brand-logo footer-logo" aria-label="ONYX Home">
             <svg class="brand-mark" viewBox="0 0 48 48" width="30" height="30" aria-hidden="true">
-              <path d="M6 8 H30 L22 18 H15 V28 L6 36 Z" fill="currentColor" />
-              <path d="M42 40 H18 L26 30 H33 V20 L42 12 Z" fill="currentColor" />
-              <path d="M35 8 H41 L13 40 H7 Z" fill="#B8B8BE" />
+              <path class="mark-half-a" d="M6 8 H30 L22 18 H15 V28 L6 36 Z" fill="currentColor" />
+              <path class="mark-half-b" d="M42 40 H18 L26 30 H33 V20 L42 12 Z" fill="currentColor" />
+              <path class="mark-slash" d="M35 8 H41 L13 40 H7 Z" fill="#B8B8BE" />
             </svg>
-            <span class="brand-word">ONYX</span>
+            <span class="brand-word brand-word-anim" aria-label="ONYX">
+              <span aria-hidden="true">O</span><span aria-hidden="true">N</span><span aria-hidden="true">Y</span><span aria-hidden="true">X</span>
+            </span>
           </a>
           <p class="footer-tagline">Architectural silhouettes engineered in obsidian, titanium gray, and crisp white. Designed for those who stand apart.</p>
           <form class="newsletter-form" id="newsletter-form" aria-label="Newsletter Signup">

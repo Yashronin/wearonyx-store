@@ -3436,6 +3436,201 @@ body::before {
   opacity: 0.92;
 }
 
+/* ==========================================================================
+   Looping Luxury ONYX Logo & Wordmark Animation (GPU-only, zero layout shift)
+   Flat solid #FFFFFF + #B8B8BE — strictly monochrome, no gradient text
+   ========================================================================== */
+.brand-logo {
+  position: relative;
+}
+.brand-mark {
+  overflow: visible;
+  animation: onyxMarkBreath 5.2s var(--ease-luxury) infinite;
+}
+.brand-mark .mark-half-a,
+.brand-mark .mark-half-b,
+.brand-mark .mark-slash {
+  transform-box: fill-box;
+  transform-origin: center;
+  will-change: transform, opacity, filter;
+}
+.brand-mark .mark-half-a {
+  animation: onyxSplitA 5.2s var(--ease-luxury) infinite;
+}
+.brand-mark .mark-half-b {
+  animation: onyxSplitB 5.2s var(--ease-luxury) infinite;
+}
+.brand-mark .mark-slash {
+  animation: onyxSlashGlint 5.2s var(--ease-luxury) infinite;
+}
+
+.brand-word-anim {
+  display: inline-flex;
+  align-items: center;
+  /* Preserve crisp spacing without animating layout-shifting letter-spacing */
+  letter-spacing: 0;
+  gap: 0.3em;
+}
+.brand-word-anim > span {
+  display: inline-block;
+  color: var(--text-primary);
+  -webkit-text-fill-color: var(--text-primary);
+  will-change: transform, opacity, text-shadow;
+  animation: onyxLetterWave 5.2s var(--ease-luxury) infinite;
+}
+.brand-word-anim > span:nth-child(1) { animation-delay: 0.12s; }
+.brand-word-anim > span:nth-child(2) { animation-delay: 0.24s; }
+.brand-word-anim > span:nth-child(3) { animation-delay: 0.36s; }
+.brand-word-anim > span:nth-child(4) { animation-delay: 0.48s; }
+
+/* Subtle white underline light-beam sliding under the ONYX wordmark in sync */
+.brand-logo::after {
+  content: "";
+  position: absolute;
+  left: 37px;
+  right: 2px;
+  bottom: -5px;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.85), transparent);
+  transform-origin: left center;
+  transform: scaleX(0);
+  opacity: 0;
+  pointer-events: none;
+  animation: onyxUnderlineSweep 5.2s var(--ease-luxury) infinite;
+}
+.footer-logo::after {
+  left: 41px;
+}
+
+.brand-logo:hover .brand-mark {
+  filter: drop-shadow(0 0 14px rgba(255, 255, 255, 0.45));
+}
+
+@keyframes onyxMarkBreath {
+  0%, 100% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+  26% {
+    transform: rotate(0deg) scale(1.07);
+    filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.36));
+  }
+  42% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 4px rgba(255, 255, 255, 0.18));
+  }
+  70% {
+    transform: rotate(0deg) scale(1);
+    filter: drop-shadow(0 0 0 rgba(255, 255, 255, 0));
+  }
+}
+
+@keyframes onyxSplitA {
+  0%, 62%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  16% {
+    transform: translate3d(-3px, -3px, 0);
+    opacity: 0.78;
+  }
+  30% {
+    transform: translate3d(0.4px, 0.4px, 0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes onyxSplitB {
+  0%, 62%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  16% {
+    transform: translate3d(3px, 3px, 0);
+    opacity: 0.78;
+  }
+  30% {
+    transform: translate3d(-0.4px, -0.4px, 0);
+    opacity: 1;
+  }
+  40% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+  }
+}
+
+@keyframes onyxSlashGlint {
+  0%, 58%, 100% {
+    fill: #B8B8BE;
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.92;
+  }
+  14% {
+    fill: #FFFFFF;
+    transform: scale(1.1) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  26% {
+    fill: #FFFFFF;
+    transform: scale(1.03) translate3d(0, 0, 0);
+    opacity: 1;
+  }
+  44% {
+    fill: #C6C6CC;
+    transform: scale(1) translate3d(0, 0, 0);
+    opacity: 0.95;
+  }
+}
+
+@keyframes onyxLetterWave {
+  0%, 48%, 100% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+  12% {
+    transform: translate3d(0, -2.6px, 0);
+    opacity: 1;
+    text-shadow: 0 0 14px rgba(255, 255, 255, 0.55);
+  }
+  22% {
+    transform: translate3d(0, 0.6px, 0);
+    opacity: 0.72;
+    text-shadow: 0 0 4px rgba(255, 255, 255, 0.16);
+  }
+  34% {
+    transform: translate3d(0, 0, 0);
+    opacity: 1;
+    text-shadow: 0 0 0 rgba(255, 255, 255, 0);
+  }
+}
+
+@keyframes onyxUnderlineSweep {
+  0%, 8% {
+    transform: scaleX(0);
+    transform-origin: left center;
+    opacity: 0;
+  }
+  24% {
+    transform: scaleX(1);
+    transform-origin: left center;
+    opacity: 0.85;
+  }
+  44% {
+    transform: scaleX(0);
+    transform-origin: right center;
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   .season-fx-canvas { display: none; }
