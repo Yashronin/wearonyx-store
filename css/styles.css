@@ -909,7 +909,7 @@ h1, h2, h3, h4, .display {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  object-position: 62% 8%;
+  object-position: 62% 0%;
   filter: contrast(1.04) brightness(0.92);
   transform: scale(1.04);
   animation: heroBreath 18s ease-in-out infinite alternate;
@@ -1322,11 +1322,13 @@ h1, h2, h3, h4, .display {
   z-index: 4;
   display: flex;
   flex-direction: column;
+  align-items: flex-start;
   gap: 6px;
   pointer-events: none;
 }
 .badge {
   display: inline-block;
+  width: fit-content;
   padding: 5px 10px;
   border-radius: var(--radius-pill);
   background: rgba(11, 11, 11, 0.72);
@@ -1718,10 +1720,15 @@ h1, h2, h3, h4, .display {
   accent-color: #FFFFFF;
 }
 .sort-select {
-  background: var(--bg-secondary);
+  appearance: none;
+  -webkit-appearance: none;
+  background-color: var(--bg-secondary);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 12 12' fill='none' stroke='%23C8C2B8' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2.5 4.5L6 8l3.5-3.5'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right 14px center;
   border: 1px solid var(--border);
   border-radius: var(--radius-pill);
-  padding: 10px 18px;
+  padding: 10px 38px 10px 18px;
   font-family: var(--font-display);
   font-size: 0.66rem;
   letter-spacing: 0.14em;
@@ -3000,7 +3007,7 @@ body::before {
 .pay-pill,
 .status-pill,
 .free-ship-bar {
-  background: rgba(255, 255, 255, 0.055);
+  background-color: rgba(255, 255, 255, 0.055);
   backdrop-filter: blur(16px) saturate(135%);
   -webkit-backdrop-filter: blur(16px) saturate(135%);
   border-color: rgba(255, 255, 255, 0.13);
