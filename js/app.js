@@ -1230,6 +1230,73 @@
         </div>
       </div>
 
+      <!-- Full-Screen Winter Print Campaign Ads (Canva Generated HD 16:9) -->
+      <section class="winter-campaign-ads" id="winter-campaign-ads" aria-label="Winter Print Campaign">
+        ${[
+          {
+            idx: "01",
+            name: "Monolith Print Hoodie",
+            thought: "Built for cold nights. Silence wears heavier.",
+            spec: "520 GSM Loopback Fleece · Metallic Fracture Print",
+            img: "assets/images/winter-ad-hoodie.webp?v=1",
+            alt: "Model in dark concrete tunnel wearing ONYX oversized black hoodie with silver fractured monolith back print",
+            align: "left",
+            pos: "66% 18%",
+            href: "#/shop?category=Premium%20Hoodies",
+            cta: "Explore Hoodie"
+          },
+          {
+            idx: "02",
+            name: "Contour Print Puffer",
+            thought: "Armor against winter. Cold never gets inside.",
+            spec: "Matte Ballistic Nylon · Topographic Silver Print",
+            img: "assets/images/winter-ad-puffer.webp?v=1",
+            alt: "Female model in slate concrete gallery wearing matte black puffer jacket with silver contour sleeve print",
+            align: "right",
+            pos: "34% 16%",
+            href: "#/shop",
+            cta: "Explore Outerwear"
+          },
+          {
+            idx: "03",
+            name: "Eclipse Print Crewneck",
+            thought: "Worn in darkness. Every fracture speaks quiet.",
+            spec: "Heavy Washed Ash Cotton · Cracked Eclipse Ink",
+            img: "assets/images/winter-ad-crewneck.webp?v=1",
+            alt: "Model in steel concrete atrium wearing charcoal oversized crewneck with cracked eclipse chest print",
+            align: "left",
+            pos: "64% 16%",
+            href: "#/shop?category=Premium%20Hoodies",
+            cta: "Explore Crewneck"
+          },
+          {
+            idx: "04",
+            name: "Sculpted Print Overcoat",
+            thought: "Outlive the frost. Walk like dead winter.",
+            spec: "Heavyweight Charcoal Wool · Tonal Sweep Print",
+            img: "assets/images/winter-ad-overcoat.webp?v=1",
+            alt: "Model on misty winter rooftop wearing long tailored charcoal overcoat with sculptural silver back print",
+            align: "right",
+            pos: "30% 14%",
+            href: "#/shop",
+            cta: "Explore Collection"
+          }
+        ].map((ad) => `
+          <article class="winter-ad-band align-${ad.align} reveal" data-cursor="VIEW">
+            <img class="winter-ad-img" src="${esc(ad.img)}" alt="${esc(ad.alt)}" style="object-position:${ad.pos};" loading="lazy" />
+            <div class="winter-ad-scrim" aria-hidden="true"></div>
+            <div class="winter-ad-content">
+              <span class="eyebrow">${ad.idx} / 04 &middot; ${esc(ad.name)}</span>
+              <h2 class="winter-ad-thought">${esc(ad.thought)}</h2>
+              <p class="winter-ad-spec">${esc(ad.spec)}</p>
+              <div class="winter-ad-actions">
+                <a href="${ad.href}" class="btn btn-solid btn-md magnetic">${esc(ad.cta)}</a>
+              </div>
+            </div>
+          </article>
+        `).join("")}
+      </section>
+
       <!-- Featured Collections -->
       <section class="section" id="collections">
         <div class="container">
