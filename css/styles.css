@@ -2890,23 +2890,8 @@ body::before {
     radial-gradient(580px circle at 48% 88%, rgba(184, 165, 140, 0.05), transparent 60%);
 }
 
-/* Floating Smoked Glass Header Pill on Scroll */
+/* Always-Floating Smoked Glass Header Pill (zero jump on scroll) */
 .site-header {
-  background: linear-gradient(180deg, rgba(14, 14, 16, 0.52) 0%, rgba(14, 14, 16, 0.22) 100%);
-  backdrop-filter: blur(18px) saturate(130%);
-  -webkit-backdrop-filter: blur(18px) saturate(130%);
-  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-  transition:
-    top 0.48s var(--ease-luxury),
-    left 0.48s var(--ease-luxury),
-    right 0.48s var(--ease-luxury),
-    max-width 0.48s var(--ease-luxury),
-    border-radius 0.48s var(--ease-luxury),
-    background 0.42s var(--ease-luxury),
-    border-color 0.42s var(--ease-luxury),
-    box-shadow 0.42s var(--ease-luxury);
-}
-.site-header.scrolled {
   top: 12px;
   left: clamp(12px, 3vw, 40px);
   right: clamp(12px, 3vw, 40px);
@@ -2914,20 +2899,23 @@ body::before {
   margin: 0 auto;
   height: 64px;
   border-radius: 999px;
-  background: rgba(18, 18, 21, 0.66);
-  backdrop-filter: blur(30px) saturate(155%);
-  -webkit-backdrop-filter: blur(30px) saturate(155%);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+  background: rgba(16, 16, 19, 0.56);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.13);
+  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.46), inset 0 1px 0 rgba(255, 255, 255, 0.16);
+  transition:
+    background 0.38s var(--ease-luxury),
+    border-color 0.38s var(--ease-luxury),
+    box-shadow 0.38s var(--ease-luxury);
 }
-.site-header.scrolled .header-inner {
+.site-header .header-inner {
   padding: 0 26px;
 }
-.site-header.scrolled .mega-menu {
-  top: calc(100% + 10px);
-  border-radius: 20px;
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  overflow: hidden;
+.site-header.scrolled {
+  background: rgba(14, 14, 17, 0.74);
+  border-color: rgba(255, 255, 255, 0.16);
+  box-shadow: 0 22px 58px rgba(0, 0, 0, 0.58), inset 0 1px 0 rgba(255, 255, 255, 0.18);
 }
 
 /* Smoked Glass Cards, Sidebars, Panels & Drawers */
@@ -2954,11 +2942,31 @@ body::before {
   border-color: var(--glass-border-hover);
 }
 
+/* Independent Fixed Smoked-Glass Mega Menu (blurs real page content below) */
 .mega-menu {
-  background: rgba(16, 16, 19, 0.78);
-  backdrop-filter: blur(32px) saturate(150%);
-  -webkit-backdrop-filter: blur(32px) saturate(150%);
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 32px 84px rgba(0, 0, 0, 0.65);
+  position: fixed;
+  top: 86px;
+  left: clamp(12px, 3vw, 40px);
+  right: clamp(12px, 3vw, 40px);
+  max-width: 1320px;
+  margin: 0 auto;
+  z-index: 590;
+  border-radius: 22px;
+  background: rgba(14, 14, 17, 0.80);
+  backdrop-filter: blur(34px) saturate(160%);
+  -webkit-backdrop-filter: blur(34px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14), 0 32px 92px rgba(0, 0, 0, 0.72);
+  overflow: visible;
+}
+.mega-menu::before {
+  content: "";
+  position: absolute;
+  top: -16px;
+  left: 0;
+  right: 0;
+  height: 18px;
+  background: transparent;
 }
 
 .cart-drawer,
@@ -3063,13 +3071,13 @@ body::before {
 }
 
 @media (max-width: 680px) {
-  .site-header.scrolled {
+  .site-header {
     top: 8px;
     left: 10px;
     right: 10px;
     height: 60px;
   }
-  .site-header.scrolled .header-inner {
+  .site-header .header-inner {
     padding: 0 16px;
   }
 }
