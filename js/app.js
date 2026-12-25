@@ -540,12 +540,18 @@
     const disc = discountPct(p);
     const defaultSize = p.sizes.includes("M") ? "M" : p.sizes[0];
     return `
-      <article class="product-card reveal ${delayClass} ${hasAlt ? "has-alt" : ""}" data-card-id="${esc(p.id)}">
+      <article class="product-card reveal ${delayClass} ${hasAlt ? "has-auto-mockups" : ""}" data-card-id="${esc(p.id)}">
         <div class="product-media" data-cursor="VIEW">
           <a href="#/product/${esc(p.slug)}" class="product-img-link" aria-label="${esc(p.name)}">
-            <img class="product-img primary" src="${esc(p.images[0])}" alt="${esc(p.name)}" loading="lazy" />
-            ${hasAlt ? `<img class="product-img alt" src="${esc(p.images[1])}" alt="${esc(p.name)} alternate view" loading="lazy" />` : ""}
+            ${p.images.map((src, idx) => `
+              <img class="product-img auto-layer ${idx === 0 ? "is-active" : ""}" data-layer-idx="${idx}" src="${esc(src)}" alt="${esc(p.name)}${idx > 0 ? ` angle ${idx + 1}` : ""}" loading="lazy" />
+            `).join("")}
           </a>
+          ${hasAlt ? `
+            <div class="mockup-dots" aria-hidden="true">
+              ${p.images.map((_, idx) => `<span class="mockup-dot ${idx === 0 ? "active" : ""}"></span>`).join("")}
+            </div>
+          ` : ""}
           <div class="card-badges">
             ${!p.inStock ? `<span class="badge">SOLD OUT</span>` : (p.badge ? `<span class="badge ${p.badge.includes("BEST") ? "badge-light" : ""}">${esc(p.badge)}</span>` : "")}
             ${disc > 0 && p.inStock && !(p.badge || "").includes("%") ? `<span class="badge">-${disc}%</span>` : ""}
@@ -1091,6 +1097,67 @@
   }
 
   /* ------------------------------------------------------------------------
+     Auto-Rotation Lookbook & Mockup Pools
+     ------------------------------------------------------------------------ */
+  const HERO_LOOKBOOK_SLIDES = [
+    { type: "full", src: "assets/images/hero.webp?v=2", mobileSrc: "assets/images/hero-mobile.webp?v=2", alt: "Model wearing ONYX matte black oversized hoodie in brutalist concrete hall", label: "01 / 05 · Quiet Monolith" },
+    { type: "portrait", src: "assets/images/hoodie-black-front.webp?v=2", alt: "ONYX Apex Double-Hood Pullover editorial portrait", label: "02 / 05 · Apex Double-Hood" },
+    { type: "portrait", src: "assets/images/shirt-silver-front.webp?v=2", alt: "ONYX Linear Overshirt in stone ivory editorial look", label: "03 / 05 · Linear Overshirt" },
+    { type: "portrait", src: "assets/images/hoodie-ash-front.webp?v=2", alt: "ONYX Titanium Ash structured hoodie editorial portrait", label: "04 / 05 · Titanium Ash" },
+    { type: "portrait", src: "assets/images/tee-slate-front.webp?v=2", alt: "ONYX Monolith 320 Tee washed slate editorial look", label: "05 / 05 · Monolith 320 Tee" }
+  ];
+
+  const COLLECTION_LOOK_POOLS = {
+    "Oversized T-Shirts": [
+      "assets/images/tee-black-front.webp?v=2",
+      "assets/images/tee-slate-front.webp?v=2",
+      "assets/images/tee-black-back.webp?v=2",
+      "assets/images/tee-graphite-front.webp?v=2"
+    ],
+    "Premium Hoodies": [
+      "assets/images/hoodie-black-front.webp?v=2",
+      "assets/images/hoodie-ash-front.webp?v=2",
+      "assets/images/lookbook-monolith.webp?v=2"
+    ],
+    "Joggers": [
+      "assets/images/joggers-black-front.webp?v=2",
+      "assets/images/joggers-slate-front.webp?v=2",
+      "assets/images/detail-jogger-aglet.webp?v=2"
+    ],
+    "Minimal Shirts": [
+      "assets/images/shirt-black-front.webp?v=2",
+      "assets/images/shirt-silver-front.webp?v=2",
+      "assets/images/detail-shirt-placket.webp?v=2"
+    ],
+    "Luxury Accessories": [
+      "assets/images/accessories-collection.webp?v=2",
+      "assets/images/acc-sling-bag.webp?v=2",
+      "assets/images/acc-bracelet.webp?v=2",
+      "assets/images/acc-eyewear.webp?v=2",
+      "assets/images/cap-black-front.webp?v=2"
+    ]
+  };
+
+  const EDITORIAL_MANIFESTO_SHOTS = [
+    "assets/images/editorial-arch.webp?v=2",
+    "assets/images/editorial-fleece.webp?v=2",
+    "assets/images/editorial-craft.webp?v=2",
+    "assets/images/editorial-tailoring.webp?v=2"
+  ];
+
+  let autoRotateTimers = [];
+  let cardRotateTimers = [];
+
+  function clearAutoRotators(scope = "all") {
+    if (scope === "all") {
+      autoRotateTimers.forEach((id) => clearInterval(id));
+      autoRotateTimers = [];
+    }
+    cardRotateTimers.forEach((id) => clearInterval(id));
+    cardRotateTimers = [];
+  }
+
+  /* ------------------------------------------------------------------------
      VIEW: HOME PAGE
      ------------------------------------------------------------------------ */
   function renderHome() {
@@ -1098,13 +1165,24 @@
     const bestSellers = state.products.filter((p) => p.isBestSeller).slice(0, 4);
 
     return `
-      <!-- Hero Section -->
+      <!-- Hero Section (Auto-Rotating Model & Campaign Showcase) -->
       <section class="hero" aria-label="ONYX Hero Campaign">
-        <div class="hero-media">
-          <picture>
-            <source media="(max-width: 680px)" srcset="assets/images/hero-mobile.webp?v=2" />
-            <img src="assets/images/hero.webp?v=2" alt="Model wearing ONYX matte black oversized hoodie in monolithic brutalist concrete hall" fetchpriority="high" />
-          </picture>
+        <div class="hero-media" id="hero-slide-stage">
+          ${HERO_LOOKBOOK_SLIDES.map((s, idx) => s.type === "full" ? `
+            <div class="hero-slide-layer full-bleed ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}">
+              <picture>
+                <source media="(max-width: 680px)" srcset="${esc(s.mobileSrc)}" />
+                <img src="${esc(s.src)}" alt="${esc(s.alt)}" fetchpriority="high" />
+              </picture>
+            </div>
+          ` : `
+            <div class="hero-slide-layer portrait-stage ${idx === 0 ? "active" : ""}" data-hero-slide="${idx}">
+              <img class="hero-bg-blur" src="${esc(s.src)}" alt="" aria-hidden="true" loading="lazy" />
+              <div class="hero-portrait-frame">
+                <img src="${esc(s.src)}" alt="${esc(s.alt)}" loading="lazy" />
+              </div>
+            </div>
+          `).join("")}
         </div>
         <div class="hero-vignette" aria-hidden="true"></div>
         <div class="hero-content">
@@ -1125,7 +1203,16 @@
               </span>
               Watch Campaign Film
             </button>
-            <span class="scroll-cue" aria-hidden="true">Scroll <span class="scroll-line"></span></span>
+            <div class="hero-slide-controls" aria-label="Lookbook slideshow controls">
+              <span class="hero-slide-caption" id="hero-slide-caption">${esc(HERO_LOOKBOOK_SLIDES[0].label)}</span>
+              <div class="hero-bars" id="hero-bars">
+                ${HERO_LOOKBOOK_SLIDES.map((s, idx) => `
+                  <button type="button" class="hero-bar-btn ${idx === 0 ? "active" : ""}" data-hero-dot="${idx}" aria-label="Show look ${idx + 1}: ${esc(s.label)}">
+                    <span class="hero-bar-track"><span class="hero-bar-fill"></span></span>
+                  </button>
+                `).join("")}
+              </div>
+            </div>
           </div>
         </div>
       </section>
@@ -1156,8 +1243,8 @@
           </div>
           <div class="collections-grid">
             ${DATA.collections.map((c, idx) => `
-              <a href="#/shop?category=${encodeURIComponent(c.name)}" class="collection-card tilt-card ${c.span} reveal reveal-delay-${(idx % 3) + 1}" data-cursor="EXPLORE">
-                <img src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" />
+              <a href="#/shop?category=${encodeURIComponent(c.name)}" class="collection-card tilt-card ${c.span} reveal reveal-delay-${(idx % 3) + 1}" data-cursor="EXPLORE" data-col-pool="${esc(c.name)}">
+                <img class="swap-frame-img" src="${esc(c.image)}" alt="${esc(c.name)}" loading="lazy" />
                 <div class="collection-overlay">
                   <div class="collection-meta">
                     <span class="collection-index">NO. ${c.index}</span>
@@ -1201,8 +1288,8 @@
       <section class="section">
         <div class="container">
           <div class="editorial-split">
-            <div class="editorial-media-frame reveal">
-              <img src="assets/images/editorial-arch.webp?v=2" alt="ONYX architectural brutalist study" loading="lazy" />
+            <div class="editorial-media-frame reveal" id="manifesto-frame">
+              <img class="swap-frame-img" id="manifesto-img" src="assets/images/editorial-arch.webp?v=2" alt="ONYX architectural brutalist study" loading="lazy" />
             </div>
             <div class="editorial-copy reveal reveal-delay-2">
               <span class="eyebrow">Design Philosophy</span>
@@ -1354,6 +1441,132 @@
         track.scrollLeft = scrollLeft - (x - startX) * 1.3;
       });
     }
+
+    initHeroAndEditorialRotators();
+  }
+
+  function initHeroAndEditorialRotators() {
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    // 1. Hero 5-slide auto-rotating showcase with clickable progress bars
+    const slides = $$("[data-hero-slide]");
+    const barBtns = $$("[data-hero-dot]");
+    const capEl = $("#hero-slide-caption");
+    if (slides.length > 1) {
+      let heroIdx = 0;
+      let heroTimer = null;
+
+      const setHeroSlide = (nextIdx) => {
+        heroIdx = ((nextIdx % slides.length) + slides.length) % slides.length;
+        slides.forEach((el, i) => el.classList.toggle("active", i === heroIdx));
+        barBtns.forEach((b, i) => {
+          b.classList.remove("active", "done");
+          if (i < heroIdx) b.classList.add("done");
+          else if (i === heroIdx) {
+            void b.offsetWidth; // restart progress bar CSS animation
+            b.classList.add("active");
+          }
+        });
+        if (capEl) {
+          capEl.style.opacity = "0";
+          setTimeout(() => {
+            if (capEl) {
+              capEl.textContent = HERO_LOOKBOOK_SLIDES[heroIdx].label;
+              capEl.style.opacity = "1";
+            }
+          }, 220);
+        }
+      };
+
+      const startHeroTimer = () => {
+        clearInterval(heroTimer);
+        heroTimer = setInterval(() => setHeroSlide(heroIdx + 1), 5200);
+        autoRotateTimers.push(heroTimer);
+      };
+
+      barBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          setHeroSlide(Number(btn.dataset.heroDot));
+          startHeroTimer();
+        });
+      });
+      startHeroTimer();
+    }
+
+    // 2. Featured Collection Cards — staggered smooth crossfade across category mockups
+    $$("[data-col-pool]").forEach((card, cardIdx) => {
+      const pool = COLLECTION_LOOK_POOLS[card.dataset.colPool];
+      const img = $("img.swap-frame-img", card);
+      if (!pool || pool.length < 2 || !img) return;
+      let idx = 0;
+      let hovered = false;
+      card.addEventListener("pointerenter", () => { hovered = true; });
+      card.addEventListener("pointerleave", () => { hovered = false; });
+
+      const t = setInterval(() => {
+        if (hovered || !document.body.contains(card)) return;
+        idx = (idx + 1) % pool.length;
+        img.classList.add("swapping");
+        setTimeout(() => {
+          img.src = pool[idx];
+          img.classList.remove("swapping");
+        }, 420);
+      }, 4800 + (cardIdx % 3) * 850);
+      autoRotateTimers.push(t);
+    });
+
+    // 3. Editorial Manifesto frame — calm rotation across 4 studio banners
+    const manImg = $("#manifesto-img");
+    const manFrame = $("#manifesto-frame");
+    if (manImg && manFrame) {
+      let mIdx = 0;
+      let mHover = false;
+      manFrame.addEventListener("pointerenter", () => { mHover = true; });
+      manFrame.addEventListener("pointerleave", () => { mHover = false; });
+      const mt = setInterval(() => {
+        if (mHover || !document.body.contains(manImg)) return;
+        mIdx = (mIdx + 1) % EDITORIAL_MANIFESTO_SHOTS.length;
+        manImg.classList.add("swapping");
+        setTimeout(() => {
+          manImg.src = EDITORIAL_MANIFESTO_SHOTS[mIdx];
+          manImg.classList.remove("swapping");
+        }, 420);
+      }, 5400);
+      autoRotateTimers.push(mt);
+    }
+  }
+
+  function bindCardAutoRotators(scope = document) {
+    clearAutoRotators("cards");
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+
+    $$(".product-card.has-auto-mockups", scope).forEach((card, cardIdx) => {
+      const layers = $$(".product-img.auto-layer", card);
+      const dots = $$(".mockup-dot", card);
+      if (layers.length < 2) return;
+      let idx = 0;
+      let hovered = false;
+
+      card.addEventListener("pointerenter", () => { hovered = true; });
+      card.addEventListener("pointerleave", () => { hovered = false; });
+
+      const showLayer = (nextIdx) => {
+        idx = nextIdx % layers.length;
+        layers.forEach((im, i) => im.classList.toggle("is-active", i === idx));
+        dots.forEach((d, i) => d.classList.toggle("active", i === idx));
+      };
+
+      const startTimer = setTimeout(() => {
+        if (!document.body.contains(card)) return;
+        const intervalId = setInterval(() => {
+          if (hovered || !document.body.contains(card)) return;
+          showLayer(idx + 1);
+        }, 4200 + (cardIdx % 4) * 520);
+        cardRotateTimers.push(intervalId);
+      }, (cardIdx % 5) * 650);
+      // Track initial delay timer safely via clearTimeout-friendly no-op? Keep fast clean check via document.body.contains
+      void startTimer;
+    });
   }
 
   /* ------------------------------------------------------------------------
@@ -1505,6 +1718,7 @@
       }
       grid.innerHTML = sorted.map((p, i) => renderProductCard(p, `reveal-delay-${(i % 3) + 1}`)).join("");
       bindDynamicEffects(grid);
+      bindCardAutoRotators(grid);
     };
 
     if (showSkeleton) {
@@ -2801,6 +3015,7 @@
      ------------------------------------------------------------------------ */
   function renderView() {
     clearInterval(pdpReelInterval);
+    clearAutoRotators("all");
     const { segments, params } = parseRoute();
     const route = segments[0] || "home";
     const app = $("#app");
@@ -2859,6 +3074,7 @@
     }
 
     bindDynamicEffects(app);
+    bindCardAutoRotators(app);
     window.scrollTo({ top: 0, behavior: "instant" });
   }
 
