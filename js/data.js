@@ -15,7 +15,7 @@ window.ONYX_DATA = {
       index: "01",
       name: "Oversized T-Shirts",
       short: "320 GSM architectural jersey",
-      image: "assets/images/tee-black-front.webp",
+      image: "assets/images/tee-black-front.webp?v=2",
       span: "span-6",
       icon: '<path d="M8 4l4 2 4-2 4 3-2.5 4-1.5-1v10H8V10l-1.5 1L4 7l4-3z"/>'
     },
@@ -24,7 +24,7 @@ window.ONYX_DATA = {
       index: "02",
       name: "Premium Hoodies",
       short: "520 GSM double-layer structured fleece",
-      image: "assets/images/hoodie-black-front.webp",
+      image: "assets/images/hoodie-black-front.webp?v=2",
       span: "span-6",
       icon: '<path d="M12 3c-2.5 0-4 2-4 4l-4 3 1.5 4L8 13v8h8v-8l2.5 1L20 10l-4-3c0-2-1.5-4-4-4z"/>'
     },
@@ -33,7 +33,7 @@ window.ONYX_DATA = {
       index: "03",
       name: "Joggers",
       short: "Tailored pintuck cotton-wool drape",
-      image: "assets/images/joggers-black-front.webp",
+      image: "assets/images/joggers-black-front.webp?v=2",
       span: "span-4",
       icon: '<path d="M7 3h10l1 18h-4l-2-11-2 11H6L7 3z"/>'
     },
@@ -42,7 +42,7 @@ window.ONYX_DATA = {
       index: "04",
       name: "Minimal Shirts",
       short: "Japanese poplin concealed placket",
-      image: "assets/images/shirt-black-front.webp",
+      image: "assets/images/shirt-black-front.webp?v=2",
       span: "span-4",
       icon: '<path d="M9 3l3 2 3-2 4 3-2 15H7L5 6l4-3zm3 2v16"/>'
     },
@@ -51,7 +51,7 @@ window.ONYX_DATA = {
       index: "05",
       name: "Luxury Accessories",
       short: "Calfskin, titanium & smoked acetate",
-      image: "assets/images/accessories-collection.webp",
+      image: "assets/images/accessories-collection.webp?v=2",
       span: "span-4",
       icon: '<rect x="5" y="9" width="14" height="11" rx="2"/><path d="M9 9V7a3 3 0 0 1 6 0v2"/>'
     }
@@ -85,15 +85,15 @@ window.ONYX_DATA = {
       description: "Engineered with a wide dropped shoulder and structured 28mm mock-rib collar that refuses to sag. Knitted tightly from long-staple organic cotton for a matte, cool-hand finish and sculptural drape.",
       sizes: ["XS", "S", "M", "L", "XL", "XXL"],
       colors: [
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/tee-black-front.webp" },
-        { name: "Washed Slate", hex: "#4D4F52", image: "assets/images/tee-slate-front.webp" },
-        { name: "Graphite Dust", hex: "#767676", image: "assets/images/tee-graphite-front.webp" }
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/tee-black-front.webp?v=2" },
+        { name: "Washed Slate", hex: "#4D4F52", image: "assets/images/tee-slate-front.webp?v=2" },
+        { name: "Graphite Dust", hex: "#767676", image: "assets/images/tee-graphite-front.webp?v=2" }
       ],
       images: [
-        "assets/images/tee-black-front.webp",
-        "assets/images/tee-black-back.webp",
-        "assets/images/detail-tee-drape.webp",
-        "assets/images/tee-graphite-front.webp"
+        "assets/images/tee-black-front.webp?v=2",
+        "assets/images/tee-black-back.webp?v=2",
+        "assets/images/detail-tee-drape.webp?v=2",
+        "assets/images/tee-graphite-front.webp?v=2"
       ],
       tags: ["black", "obsidian", "tee", "tshirt", "t-shirt", "oversized", "summer", "cotton", "minimal", "heavyweight", "320", "basic", "streetwear"],
       reviews: [
@@ -128,14 +128,14 @@ window.ONYX_DATA = {
       description: "Zero drawstrings, zero noise. Our signature architectural hoodie features a self-standing double-layered hood, concealed kangaroo welt seams, and ultra-dense 520 GSM brushed interior fleece.",
       sizes: ["XS", "S", "M", "L", "XL", "XXL"],
       colors: [
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/hoodie-black-front.webp" },
-        { name: "Titanium Ash", hex: "#8E8E90", image: "assets/images/hoodie-ash-front.webp" }
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/hoodie-black-front.webp?v=2" },
+        { name: "Titanium Ash", hex: "#8E8E90", image: "assets/images/hoodie-ash-front.webp?v=2" }
       ],
       images: [
-        "assets/images/hoodie-black-front.webp",
-        "assets/images/lookbook-monolith.webp",
-        "assets/images/detail-hoodie-fleece.webp",
-        "assets/images/hoodie-ash-front.webp"
+        "assets/images/hoodie-black-front.webp?v=2",
+        "assets/images/lookbook-monolith.webp?v=2",
+        "assets/images/detail-hoodie-fleece.webp?v=2",
+        "assets/images/hoodie-ash-front.webp?v=2"
       ],
       tags: ["black", "obsidian", "hoodie", "pullover", "winter", "heavyweight", "fleece", "oversized", "boxy", "warm", "streetwear", "520"],
       reviews: [
@@ -170,14 +170,14 @@ window.ONYX_DATA = {
       description: "Where tailored trouser geometry meets relaxed lounge comfort. Finished with stitched permanent front pintucks, deep matte pocket bags, and CNC-turned brushed titanium drawcord aglets.",
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: [
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/joggers-black-front.webp" },
-        { name: "Slate Charcoal", hex: "#5A5A5C", image: "assets/images/joggers-slate-front.webp" }
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/joggers-black-front.webp?v=2" },
+        { name: "Slate Charcoal", hex: "#5A5A5C", image: "assets/images/joggers-slate-front.webp?v=2" }
       ],
       images: [
-        "assets/images/joggers-black-front.webp",
-        "assets/images/detail-jogger-aglet.webp",
-        "assets/images/detail-jogger-cuff.webp",
-        "assets/images/joggers-slate-front.webp"
+        "assets/images/joggers-black-front.webp?v=2",
+        "assets/images/detail-jogger-aglet.webp?v=2",
+        "assets/images/detail-jogger-cuff.webp?v=2",
+        "assets/images/joggers-slate-front.webp?v=2"
       ],
       tags: ["black", "joggers", "pants", "trousers", "pintuck", "tailored", "titanium", "travel", "lounge", "minimal"],
       reviews: [
@@ -211,14 +211,14 @@ window.ONYX_DATA = {
       description: "A minimalist shirt engineered with a clean concealed button placket and crisp knife-pleat back yoke. Wear solo with tailored joggers or open over a 320 GSM Monolith Tee.",
       sizes: ["S", "M", "L", "XL", "XXL"],
       colors: [
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/shirt-black-front.webp" },
-        { name: "Silver Bone", hex: "#9E9E9E", image: "assets/images/shirt-silver-front.webp" }
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/shirt-black-front.webp?v=2" },
+        { name: "Silver Bone", hex: "#9E9E9E", image: "assets/images/shirt-silver-front.webp?v=2" }
       ],
       images: [
-        "assets/images/shirt-black-front.webp",
-        "assets/images/detail-shirt-placket.webp",
-        "assets/images/shirt-silver-front.webp",
-        "assets/images/lookbook-monolith.webp"
+        "assets/images/shirt-black-front.webp?v=2",
+        "assets/images/detail-shirt-placket.webp?v=2",
+        "assets/images/shirt-silver-front.webp?v=2",
+        "assets/images/lookbook-monolith.webp?v=2"
       ],
       tags: ["black", "shirt", "overshirt", "minimal", "poplin", "formal", "evening", "layering", "boxy", "japanese"],
       reviews: [
@@ -252,14 +252,14 @@ window.ONYX_DATA = {
       description: "Garment-dyed and mineral-washed in small batches to reveal subtle titanium highlights along the seams and collar ribbing. Relaxed unisex silhouette built to soften with every wear.",
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: [
-        { name: "Washed Slate", hex: "#505255", image: "assets/images/tee-slate-front.webp" },
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/tee-black-front.webp" }
+        { name: "Washed Slate", hex: "#505255", image: "assets/images/tee-slate-front.webp?v=2" },
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/tee-black-front.webp?v=2" }
       ],
       images: [
-        "assets/images/tee-slate-front.webp",
-        "assets/images/detail-tee-slate.webp",
-        "assets/images/tee-black-back.webp",
-        "assets/images/tee-black-front.webp"
+        "assets/images/tee-slate-front.webp?v=2",
+        "assets/images/detail-tee-slate.webp?v=2",
+        "assets/images/tee-black-back.webp?v=2",
+        "assets/images/tee-black-front.webp?v=2"
       ],
       tags: ["grey", "gray", "slate", "washed", "tee", "tshirt", "t-shirt", "oversized", "unisex", "women", "men", "cotton"],
       reviews: [
@@ -292,11 +292,11 @@ window.ONYX_DATA = {
       care: "Condition twice annually with neutral balm. Store inside provided cotton dust bag.",
       description: "Sculpted soft-grain matte calfskin with a recessed brushed-titanium zipper and adjustable architectural strap. Sized for daily essentials without breaking a clean minimalist silhouette.",
       sizes: ["ONE SIZE"],
-      colors: [{ name: "Obsidian Black", hex: "#141414", image: "assets/images/acc-sling-bag.webp" }],
+      colors: [{ name: "Obsidian Black", hex: "#141414", image: "assets/images/acc-sling-bag.webp?v=2" }],
       images: [
-        "assets/images/acc-sling-bag.webp",
-        "assets/images/accessories-collection.webp",
-        "assets/images/editorial-craft.webp"
+        "assets/images/acc-sling-bag.webp?v=2",
+        "assets/images/accessories-collection.webp?v=2",
+        "assets/images/editorial-craft.webp?v=2"
       ],
       tags: ["black", "bag", "sling", "crossbody", "leather", "calfskin", "accessory", "accessories", "luxury", "gift", "limited"],
       reviews: [
@@ -329,11 +329,11 @@ window.ONYX_DATA = {
       care: "Wipe with dry microfiber cloth to preserve satin brushing.",
       description: "Architectural rectangular links machined from solid Grade 5 titanium with a satin matte finish and seamless integrated box clasp. Hypoallergenic, featherweight, and virtually indestructible.",
       sizes: ["S/M", "M/L"],
-      colors: [{ name: "Titanium Silver", hex: "#B8B8B8", image: "assets/images/acc-bracelet.webp" }],
+      colors: [{ name: "Titanium Silver", hex: "#B8B8B8", image: "assets/images/acc-bracelet.webp?v=2" }],
       images: [
-        "assets/images/acc-bracelet.webp",
-        "assets/images/accessories-collection.webp",
-        "assets/images/editorial-craft.webp"
+        "assets/images/acc-bracelet.webp?v=2",
+        "assets/images/accessories-collection.webp?v=2",
+        "assets/images/editorial-craft.webp?v=2"
       ],
       tags: ["silver", "titanium", "bracelet", "jewelry", "jewellery", "accessory", "accessories", "gift", "minimal", "metal"],
       reviews: [
@@ -367,13 +367,13 @@ window.ONYX_DATA = {
       description: "Our flagship 520 GSM structured double-hood silhouette rendered in a cool muted titanium ash tone. Subtle contrast against matte black tailored trousers or pintuck joggers.",
       sizes: ["XS", "S", "M", "L", "XL"],
       colors: [
-        { name: "Titanium Ash", hex: "#8E8E90", image: "assets/images/hoodie-ash-front.webp" },
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/hoodie-black-front.webp" }
+        { name: "Titanium Ash", hex: "#8E8E90", image: "assets/images/hoodie-ash-front.webp?v=2" },
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/hoodie-black-front.webp?v=2" }
       ],
       images: [
-        "assets/images/hoodie-ash-front.webp",
-        "assets/images/detail-hoodie-fleece.webp",
-        "assets/images/hoodie-black-front.webp"
+        "assets/images/hoodie-ash-front.webp?v=2",
+        "assets/images/detail-hoodie-fleece.webp?v=2",
+        "assets/images/hoodie-black-front.webp?v=2"
       ],
       tags: ["silver", "grey", "ash", "hoodie", "winter", "boxy", "oversized", "heavyweight", "fleece"],
       reviews: [
@@ -406,10 +406,10 @@ window.ONYX_DATA = {
       care: "Rinse lenses gently and store inside rigid matte case.",
       description: "Bold architectural bevels sculpted from 8mm Japanese cellulose acetate with five-barrel titanium hinges and neutral smoked grey lenses for true-color clarity.",
       sizes: ["ONE SIZE"],
-      colors: [{ name: "Obsidian Smoke", hex: "#1C1C1C", image: "assets/images/acc-eyewear.webp" }],
+      colors: [{ name: "Obsidian Smoke", hex: "#1C1C1C", image: "assets/images/acc-eyewear.webp?v=2" }],
       images: [
-        "assets/images/acc-eyewear.webp",
-        "assets/images/accessories-collection.webp"
+        "assets/images/acc-eyewear.webp?v=2",
+        "assets/images/accessories-collection.webp?v=2"
       ],
       tags: ["sunglasses", "eyewear", "shades", "black", "acetate", "accessory", "accessories", "luxury", "gift"],
       reviews: [
@@ -442,10 +442,10 @@ window.ONYX_DATA = {
       care: "Spot clean with cool damp cloth. Brush gently with garment brush.",
       description: "Unstructured six-panel silhouette cut from matte brushed wool-cashmere blend with zero front embroidery and a dark anodized titanium rear slide clasp.",
       sizes: ["ONE SIZE"],
-      colors: [{ name: "Obsidian Black", hex: "#161616", image: "assets/images/cap-black-front.webp" }],
+      colors: [{ name: "Obsidian Black", hex: "#161616", image: "assets/images/cap-black-front.webp?v=2" }],
       images: [
-        "assets/images/cap-black-front.webp",
-        "assets/images/detail-cap-clasp.webp"
+        "assets/images/cap-black-front.webp?v=2",
+        "assets/images/detail-cap-clasp.webp?v=2"
       ],
       tags: ["black", "cap", "hat", "wool", "cashmere", "accessory", "accessories", "minimal", "gift", "under 5000"],
       reviews: [
@@ -479,13 +479,13 @@ window.ONYX_DATA = {
       description: "Monochrome contrast without leaving the ONYX spectrum. Soft silver-bone poplin with hidden horn-matte buttons and extended straight hem designed to anchor layered outfits.",
       sizes: ["S", "M", "L", "XL"],
       colors: [
-        { name: "Silver Bone", hex: "#9E9E9E", image: "assets/images/shirt-silver-front.webp" },
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/shirt-black-front.webp" }
+        { name: "Silver Bone", hex: "#9E9E9E", image: "assets/images/shirt-silver-front.webp?v=2" },
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/shirt-black-front.webp?v=2" }
       ],
       images: [
-        "assets/images/shirt-silver-front.webp",
-        "assets/images/detail-shirt-placket.webp",
-        "assets/images/shirt-black-front.webp"
+        "assets/images/shirt-silver-front.webp?v=2",
+        "assets/images/detail-shirt-placket.webp?v=2",
+        "assets/images/shirt-black-front.webp?v=2"
       ],
       tags: ["silver", "grey", "bone", "shirt", "overshirt", "minimal", "poplin", "boxy", "layering"],
       reviews: [
@@ -519,13 +519,13 @@ window.ONYX_DATA = {
       description: "Slate charcoal edition of our flagship pintuck jogger. Tonal stitching, deep welt pockets, and heavy rib cuffs engineered to hold structure all day.",
       sizes: ["S", "M", "L", "XL"],
       colors: [
-        { name: "Slate Charcoal", hex: "#5A5A5C", image: "assets/images/joggers-slate-front.webp" },
-        { name: "Obsidian Black", hex: "#141414", image: "assets/images/joggers-black-front.webp" }
+        { name: "Slate Charcoal", hex: "#5A5A5C", image: "assets/images/joggers-slate-front.webp?v=2" },
+        { name: "Obsidian Black", hex: "#141414", image: "assets/images/joggers-black-front.webp?v=2" }
       ],
       images: [
-        "assets/images/joggers-slate-front.webp",
-        "assets/images/detail-jogger-aglet.webp",
-        "assets/images/joggers-black-front.webp"
+        "assets/images/joggers-slate-front.webp?v=2",
+        "assets/images/detail-jogger-aglet.webp?v=2",
+        "assets/images/joggers-black-front.webp?v=2"
       ],
       tags: ["slate", "charcoal", "grey", "joggers", "pants", "trousers", "tailored", "minimal", "lounge"],
       reviews: [
@@ -558,11 +558,11 @@ window.ONYX_DATA = {
       care: "Cold wash inside out. Hang dry.",
       description: "Slightly cropped boxy silhouette in deep brushed graphite. Clean blind-stitched sleeve hems and reinforced shoulder tape for longevity across seasons.",
       sizes: ["XS", "S", "M", "L", "XL"],
-      colors: [{ name: "Graphite", hex: "#686868", image: "assets/images/tee-graphite-front.webp" }],
+      colors: [{ name: "Graphite", hex: "#686868", image: "assets/images/tee-graphite-front.webp?v=2" }],
       images: [
-        "assets/images/tee-graphite-front.webp",
-        "assets/images/detail-tee-drape.webp",
-        "assets/images/tee-black-back.webp"
+        "assets/images/tee-graphite-front.webp?v=2",
+        "assets/images/detail-tee-drape.webp?v=2",
+        "assets/images/tee-black-back.webp?v=2"
       ],
       tags: ["graphite", "grey", "tee", "tshirt", "t-shirt", "boxy", "discount", "sale", "cotton", "under 5000"],
       reviews: [
@@ -595,11 +595,11 @@ window.ONYX_DATA = {
       care: "Dry clean recommended to preserve carbon matte finish.",
       description: "Our heaviest garment ever engineered at 580 GSM. Individually numbered woven interior plate, exaggerated brutalist drape, and architectural matte carbon dye.",
       sizes: ["S", "M", "L", "XL"],
-      colors: [{ name: "Obsidian Black", hex: "#0E0E0E", image: "assets/images/lookbook-monolith.webp" }],
+      colors: [{ name: "Obsidian Black", hex: "#0E0E0E", image: "assets/images/lookbook-monolith.webp?v=2" }],
       images: [
-        "assets/images/lookbook-monolith.webp",
-        "assets/images/hoodie-black-front.webp",
-        "assets/images/detail-hoodie-fleece.webp"
+        "assets/images/lookbook-monolith.webp?v=2",
+        "assets/images/hoodie-black-front.webp?v=2",
+        "assets/images/detail-hoodie-fleece.webp?v=2"
       ],
       tags: ["black", "hoodie", "limited", "numbered", "archive", "580", "heavyweight", "oversized", "runway"],
       reviews: [
@@ -635,7 +635,7 @@ window.ONYX_DATA = {
       readTime: "4 min read",
       title: "The Architecture of 320 GSM",
       excerpt: "Why fabric weight, collar tension, and matte pigment dyeing redefine the humble black t-shirt.",
-      image: "assets/images/editorial-fleece.webp",
+      image: "assets/images/editorial-fleece.webp?v=2",
       body: [
         "Most t-shirts are designed to be replaced every season. At ONYX, we approached the garment as industrial designers — stripping back branding, graphics, and excess stitching until only proportion and textile density remained.",
         "Our 320 GSM long-staple cotton jersey holds its geometric drape away from the body rather than clinging. Paired with a 28mm mock-rib collar reinforced with recovery yarn, the neckline sits flat wash after wash.",
@@ -649,7 +649,7 @@ window.ONYX_DATA = {
       readTime: "3 min read",
       title: "Collection 04: Quiet Monolith",
       excerpt: "Photographed inside monolithic raw concrete halls, our latest seasonal capsule narrows the palette to four calibrated shades.",
-      image: "assets/images/editorial-arch.webp",
+      image: "assets/images/editorial-arch.webp?v=2",
       body: [
         "Collection 04 rejects visual clutter entirely. Across fourteen numbered silhouettes, every shade sits between pure matte obsidian (#0B0B0B) and brushed titanium silver (#B8B8B8).",
         "The highlight of the release is the Apex Double-Hood Pullover in 520 GSM loopback fleece — eliminating drawstrings entirely so the hood frames the profile cleanly like sculpted drapery.",
@@ -663,7 +663,7 @@ window.ONYX_DATA = {
       readTime: "5 min read",
       title: "Titanium, Basalt & Full-Grain Leather",
       excerpt: "Material discipline across hardware: pairing solid Grade 5 titanium links with soft Italian calfskin.",
-      image: "assets/images/editorial-craft.webp",
+      image: "assets/images/editorial-craft.webp?v=2",
       body: [
         "Accessories should anchor an outfit quietly instead of competing for attention. Our leather goods start with unsplit full-grain hides dyed matte through the core so edges patina naturally instead of flaking.",
         "All drawcord aglets, cap clasps, bag zippers, and jewelry links are brushed in a single directional pass to mirror satin-finished titanium hardware."
@@ -676,7 +676,7 @@ window.ONYX_DATA = {
       readTime: "4 min read",
       title: "Building a High-Utility Monochrome Uniform",
       excerpt: "Four foundational pieces that layer seamlessly from studio mornings to late-night gallery openings.",
-      image: "assets/images/editorial-tailoring.webp",
+      image: "assets/images/editorial-tailoring.webp?v=2",
       body: [
         "When every garment shares a disciplined tonal value, contrast shifts from color to texture: dense loopback fleece over crisp Japanese poplin, permanent pintuck jersey grounded by smooth matte leather.",
         "Start with one Monolith 320 Tee, the Vector Pintuck Jogger with titanium aglets, the Linear Overshirt for architectural structure, and the Basalt Sling Bag to carry essentials cleanly."
@@ -805,8 +805,8 @@ window.ONYX_DATA = {
       tracking: "BD884290112IN",
       totalINR: 13980,
       items: [
-        { name: "Apex Double-Hood Pullover", size: "L", qty: 1, priceINR: 8990, image: "assets/images/hoodie-black-front.webp" },
-        { name: "Monolith 320 Tee — Obsidian", size: "L", qty: 1, priceINR: 4990, image: "assets/images/tee-black-front.webp" }
+        { name: "Apex Double-Hood Pullover", size: "L", qty: 1, priceINR: 8990, image: "assets/images/hoodie-black-front.webp?v=2" },
+        { name: "Monolith 320 Tee — Obsidian", size: "L", qty: 1, priceINR: 4990, image: "assets/images/tee-black-front.webp?v=2" }
       ]
     },
     {
@@ -817,7 +817,7 @@ window.ONYX_DATA = {
       tracking: "DL721904481IN",
       totalINR: 6990,
       items: [
-        { name: "Vector Pintuck Jogger", size: "M", qty: 1, priceINR: 6990, image: "assets/images/joggers-black-front.webp" }
+        { name: "Vector Pintuck Jogger", size: "M", qty: 1, priceINR: 6990, image: "assets/images/joggers-black-front.webp?v=2" }
       ]
     }
   ],

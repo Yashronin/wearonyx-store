@@ -253,21 +253,26 @@
       const ring = $("#cursor-ring");
       const dot = $("#cursor-dot");
       const label = $("#cursor-label");
-      let mx = -100, my = -100, rx = -100, ry = -100;
-      let started = false;
+      let mx = window.innerWidth / 2;
+      let my = window.innerHeight / 2;
+      let rx = mx;
+      let ry = my;
+      let hasMoved = false;
 
-      document.addEventListener("pointermove", (e) => {
-        mx = e.clientX;
-        my = e.clientY;
-        if (!started) {
-          started = true;
-          ring.classList.add("visible");
-          dot.classList.add("visible");
+      function showCursor() {
+        if (!hasMoved) return;
+        ring.classList.add("visible");
+        dot.classList.add("visible");
+      }
+
+      function updateHoverTarget(el) {
+        if (!el || typeof el.closest !== "function") {
+          ring.classList.remove("has-label", "hovered");
+          label.textContent = "";
+          return;
         }
-        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
-
-        const interactive = e.target.closest("a, button, input, select, textarea, .choice-card, .product-card, .collection-card");
-        const labeled = e.target.closest("[data-cursor]");
+        const interactive = el.closest("a, button, input, select, textarea, .choice-card, .product-card, .collection-card");
+        const labeled = el.closest("[data-cursor]");
         if (labeled && labeled.dataset.cursor) {
           ring.classList.add("has-label");
           ring.classList.remove("hovered");
@@ -280,18 +285,54 @@
           ring.classList.remove("has-label", "hovered");
           label.textContent = "";
         }
-      }, { passive: true });
+      }
 
-      document.addEventListener("pointerdown", () => ring.classList.add("pressed"));
-      document.addEventListener("pointerup", () => ring.classList.remove("pressed"));
-      document.addEventListener("mouseleave", () => {
+      function onMove(e) {
+        if (e.pointerType && e.pointerType !== "mouse" && e.pointerType !== "pen") return;
+        mx = e.clientX;
+        my = e.clientY;
+        if (!hasMoved) {
+          hasMoved = true;
+          rx = mx;
+          ry = my;
+        }
+        showCursor();
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+        updateHoverTarget(e.target);
+      }
+
+      document.addEventListener("pointermove", onMove, { passive: true });
+      document.addEventListener("mousemove", onMove, { passive: true });
+      document.addEventListener("pointerenter", showCursor, { passive: true });
+      document.addEventListener("pointerdown", () => { showCursor(); ring.classList.add("pressed"); }, { passive: true });
+      document.addEventListener("pointerup", () => ring.classList.remove("pressed"), { passive: true });
+
+      // Never let scrolling or trackpad wheel hide the cursor; refresh hovered state underneath it
+      const keepVisibleOnScroll = () => {
+        if (!hasMoved) return;
+        showCursor();
+        dot.style.transform = `translate3d(${mx}px, ${my}px, 0)`;
+        updateHoverTarget(document.elementFromPoint(mx, my));
+      };
+      window.addEventListener("wheel", keepVisibleOnScroll, { passive: true });
+      window.addEventListener("scroll", keepVisibleOnScroll, { passive: true });
+
+      // Only hide when pointer genuinely exits the browser viewport (not during scroll)
+      document.documentElement.addEventListener("pointerleave", (e) => {
+        if (e.relatedTarget === null && !e.buttons) {
+          ring.classList.remove("visible");
+          dot.classList.remove("visible");
+        }
+      });
+      window.addEventListener("blur", () => {
         ring.classList.remove("visible");
         dot.classList.remove("visible");
       });
+      window.addEventListener("focus", showCursor);
 
       function tick() {
-        rx += (mx - rx) * 0.16;
-        ry += (my - ry) * 0.16;
+        rx += (mx - rx) * 0.18;
+        ry += (my - ry) * 0.18;
         ring.style.transform = `translate3d(${rx}px, ${ry}px, 0)`;
         requestAnimationFrame(tick);
       }
@@ -964,10 +1005,10 @@
 
   function openFilmModal() {
     const scenes = [
-      { img: "assets/images/hero.webp", tag: "SCENE 01 / 04", title: "Monolith Concrete Hall" },
-      { img: "assets/images/editorial-fleece.webp", tag: "SCENE 02 / 04", title: "520 GSM Structured Loopback" },
-      { img: "assets/images/editorial-tailoring.webp", tag: "SCENE 03 / 04", title: "Permanent Pintuck Geometry" },
-      { img: "assets/images/editorial-craft.webp", tag: "SCENE 04 / 04", title: "Calfskin & Satin Titanium" }
+      { img: "assets/images/hero.webp?v=2", tag: "SCENE 01 / 04", title: "Monolith Concrete Hall" },
+      { img: "assets/images/editorial-fleece.webp?v=2", tag: "SCENE 02 / 04", title: "520 GSM Structured Loopback" },
+      { img: "assets/images/editorial-tailoring.webp?v=2", tag: "SCENE 03 / 04", title: "Permanent Pintuck Geometry" },
+      { img: "assets/images/editorial-craft.webp?v=2", tag: "SCENE 04 / 04", title: "Calfskin & Satin Titanium" }
     ];
     let idx = 0;
     openModal(`
@@ -1030,8 +1071,8 @@
       <section class="hero" aria-label="ONYX Hero Campaign">
         <div class="hero-media">
           <picture>
-            <source media="(max-width: 680px)" srcset="assets/images/hero-mobile.webp" />
-            <img src="assets/images/hero.webp" alt="Model wearing ONYX matte black oversized hoodie in monolithic brutalist concrete hall" fetchpriority="high" />
+            <source media="(max-width: 680px)" srcset="assets/images/hero-mobile.webp?v=2" />
+            <img src="assets/images/hero.webp?v=2" alt="Model wearing ONYX matte black oversized hoodie in monolithic brutalist concrete hall" fetchpriority="high" />
           </picture>
         </div>
         <div class="hero-vignette" aria-hidden="true"></div>
@@ -1130,7 +1171,7 @@
         <div class="container">
           <div class="editorial-split">
             <div class="editorial-media-frame reveal">
-              <img src="assets/images/editorial-arch.webp" alt="ONYX architectural brutalist study" loading="lazy" />
+              <img src="assets/images/editorial-arch.webp?v=2" alt="ONYX architectural brutalist study" loading="lazy" />
             </div>
             <div class="editorial-copy reveal reveal-delay-2">
               <span class="eyebrow">Design Philosophy</span>
@@ -1866,7 +1907,7 @@
         <div class="container">
           <div class="editorial-split">
             <div class="editorial-media-frame tall reveal">
-              <img src="assets/images/lookbook-monolith.webp" alt="ONYX silhouette in dark brutalist studio" loading="lazy" />
+              <img src="assets/images/lookbook-monolith.webp?v=2" alt="ONYX silhouette in dark brutalist studio" loading="lazy" />
             </div>
             <div class="editorial-copy reveal reveal-delay-2">
               <span class="eyebrow">Our Story</span>
@@ -1918,7 +1959,7 @@
               <a href="#/shop" class="btn btn-solid" style="width:fit-content;">Explore Collection 04</a>
             </div>
             <div class="editorial-media-frame reveal reveal-delay-2">
-              <img src="assets/images/editorial-craft.webp" alt="ONYX calfskin leather and titanium hardware close-up" loading="lazy" />
+              <img src="assets/images/editorial-craft.webp?v=2" alt="ONYX calfskin leather and titanium hardware close-up" loading="lazy" />
             </div>
           </div>
         </div>
@@ -2030,8 +2071,8 @@
                   <path d="M120 0 L240 240" fill="none" stroke="#2D2D2D" stroke-width="3"/>
                   <circle cx="300" cy="120" r="32" fill="rgba(255,255,255,0.06)" stroke="rgba(255,255,255,0.22)"/>
                   <circle cx="300" cy="120" r="7" fill="#FFFFFF"/>
-                  <text x="300" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Montserrat, sans-serif" font-size="11" letter-spacing="3">ONYX ATELIER · FORT, MUMBAI</text>
-                  <text x="300" y="190" text-anchor="middle" fill="#8E8E8E" font-family="Inter, sans-serif" font-size="10">18.9281° N, 72.8321° E</text>
+                  <text x="300" y="172" text-anchor="middle" fill="#FFFFFF" font-family="Syne, sans-serif" font-size="11" letter-spacing="3">ONYX ATELIER · FORT, MUMBAI</text>
+                  <text x="300" y="190" text-anchor="middle" fill="#8E8E8E" font-family="Plus Jakarta Sans, sans-serif" font-size="10">18.9281° N, 72.8321° E</text>
                 </svg>
                 <div style="padding:14px 20px; display:flex; justify-content:space-between; align-items:center; border-top:1px solid var(--border);">
                   <span style="font-size:0.82rem; color:var(--text-secondary);">Kala Ghoda Art Precinct</span>
@@ -2541,8 +2582,8 @@
                 const x = 44 + i * 96;
                 return `
                   <rect x="${x}" y="${180 - bh}" width="48" height="${bh}" rx="6" fill="${i === 5 ? "#FFFFFF" : "#3A3A3A"}" />
-                  <text x="${x + 24}" y="204" text-anchor="middle" fill="#8E8E8E" font-size="11" font-family="Inter">${d.month}</text>
-                  <text x="${x + 24}" y="${172 - bh}" text-anchor="middle" fill="#C7C7C7" font-size="10" font-family="Inter">${(d.value / 100000).toFixed(1)}L</text>
+                  <text x="${x + 24}" y="204" text-anchor="middle" fill="#8E8E8E" font-size="11" font-family="Plus Jakarta Sans">${d.month}</text>
+                  <text x="${x + 24}" y="${172 - bh}" text-anchor="middle" fill="#C7C7C7" font-size="10" font-family="Plus Jakarta Sans">${(d.value / 100000).toFixed(1)}L</text>
                 `;
               }).join("")}
             </svg>
@@ -2670,7 +2711,7 @@
       const id = `onyx-${String(state.products.length + 1).padStart(3, "0")}`;
       const cat = $("#ap-pcat").value;
       const col = DATA.collections.find((c) => c.name === cat);
-      const img = col ? col.image : "assets/images/tee-black-front.webp";
+      const img = col ? col.image : "assets/images/tee-black-front.webp?v=2";
       state.products.unshift({
         id, slug: name.toLowerCase().replace(/[^a-z0-9]+/g, "-"), name, category: cat,
         priceINR: Number($("#ap-pprice").value) || 5990, comparePriceINR: null,
@@ -2681,7 +2722,7 @@
         description: "Studio edition silhouette added via Atelier Admin.",
         sizes: ["S", "M", "L", "XL"],
         colors: [{ name: "Obsidian Black", hex: "#141414", image: img }],
-        images: [img, "assets/images/tee-black-back.webp"],
+        images: [img, "assets/images/tee-black-back.webp?v=2"],
         tags: [name.toLowerCase(), cat.toLowerCase(), "black"], reviews: []
       });
       saveState(); toast(`Created ${name} — live on storefront!`); renderView();
