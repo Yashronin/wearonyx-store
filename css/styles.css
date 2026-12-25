@@ -416,26 +416,30 @@ h1, h2, h3, h4, .display {
   width: min(320px, 82vw);
 }
 .loader-monogram {
-  filter: drop-shadow(0 0 22px rgba(255, 255, 255, 0.16));
+  filter: drop-shadow(0 0 26px rgba(200, 184, 162, 0.22));
 }
-.mono-outer {
-  stroke-dasharray: 420;
-  stroke-dashoffset: 420;
-  animation: drawLine 1.15s var(--ease-luxury) forwards;
-}
-.mono-inner {
-  stroke-dasharray: 260;
-  stroke-dashoffset: 260;
-  animation: drawLine 1.05s 0.16s var(--ease-luxury) forwards;
-}
-.mono-core {
+.mono-half-a {
   opacity: 0;
-  transform-origin: 60px 60px;
-  transform: scale(0);
-  animation: coreReveal 0.6s 0.45s var(--ease-spring) forwards;
+  transform: translate3d(-10px, -10px, 0);
+  animation: monolithSnap 0.9s 0.08s var(--ease-luxury) forwards;
 }
-@keyframes drawLine { to { stroke-dashoffset: 0; } }
-@keyframes coreReveal { to { opacity: 1; transform: scale(1); } }
+.mono-half-b {
+  opacity: 0;
+  transform: translate3d(10px, 10px, 0);
+  animation: monolithSnap 0.9s 0.16s var(--ease-luxury) forwards;
+}
+.mono-slash {
+  opacity: 0;
+  transform: scale(0.86) translate3d(0, 6px, 0);
+  transform-origin: 24px 24px;
+  animation: monolithSnap 0.85s 0.28s var(--ease-spring) forwards;
+}
+@keyframes monolithSnap {
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
 
 .loader-wordmark {
   display: flex;
@@ -2849,6 +2853,218 @@ textarea.input-field { min-height: 110px; resize: vertical; }
   .sticky-atc-inner { flex-direction: row; }
   .sticky-atc-prod .sticky-name { display: none; }
   .four-col { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ==========================================================================
+   Refined Smoked Glass Design System (Apple-inspired Dark Liquid Glass)
+   Subtle, calm, high-contrast — 60% obsidian, 30% smoked glass, 10% specular
+   ========================================================================== */
+:root {
+  --glass-surface: rgba(24, 24, 27, 0.54);
+  --glass-surface-hover: rgba(34, 34, 38, 0.68);
+  --glass-surface-deep: rgba(16, 16, 18, 0.76);
+  --glass-border: rgba(255, 255, 255, 0.11);
+  --glass-border-hover: rgba(255, 255, 255, 0.24);
+  --glass-specular: inset 0 1px 0 rgba(255, 255, 255, 0.13);
+  --glass-blur: blur(24px) saturate(140%);
+  --glass-shadow: 0 20px 56px rgba(0, 0, 0, 0.44);
+}
+
+/* Soft calm ambient light orbs behind glass sections (zero bright colors) */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(640px circle at 12% 18%, rgba(200, 184, 162, 0.06), transparent 62%),
+    radial-gradient(720px circle at 88% 42%, rgba(255, 255, 255, 0.045), transparent 64%),
+    radial-gradient(580px circle at 48% 88%, rgba(184, 165, 140, 0.05), transparent 60%);
+}
+
+/* Floating Smoked Glass Header Pill on Scroll */
+.site-header {
+  background: linear-gradient(180deg, rgba(14, 14, 16, 0.52) 0%, rgba(14, 14, 16, 0.22) 100%);
+  backdrop-filter: blur(18px) saturate(130%);
+  -webkit-backdrop-filter: blur(18px) saturate(130%);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  transition:
+    top 0.48s var(--ease-luxury),
+    left 0.48s var(--ease-luxury),
+    right 0.48s var(--ease-luxury),
+    max-width 0.48s var(--ease-luxury),
+    border-radius 0.48s var(--ease-luxury),
+    background 0.42s var(--ease-luxury),
+    border-color 0.42s var(--ease-luxury),
+    box-shadow 0.42s var(--ease-luxury);
+}
+.site-header.scrolled {
+  top: 12px;
+  left: clamp(12px, 3vw, 40px);
+  right: clamp(12px, 3vw, 40px);
+  max-width: 1320px;
+  margin: 0 auto;
+  height: 64px;
+  border-radius: 999px;
+  background: rgba(18, 18, 21, 0.66);
+  backdrop-filter: blur(30px) saturate(155%);
+  -webkit-backdrop-filter: blur(30px) saturate(155%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 20px 56px rgba(0, 0, 0, 0.52), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+.site-header.scrolled .header-inner {
+  padding: 0 26px;
+}
+.site-header.scrolled .mega-menu {
+  top: calc(100% + 10px);
+  border-radius: 20px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  overflow: hidden;
+}
+
+/* Smoked Glass Cards, Sidebars, Panels & Drawers */
+.surface-card,
+.filter-sidebar,
+.tab-nav,
+.stat-card,
+.review-card,
+.delivery-box,
+.journal-card,
+.data-table-wrap {
+  background: var(--glass-surface);
+  backdrop-filter: var(--glass-blur);
+  -webkit-backdrop-filter: var(--glass-blur);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--glass-specular), var(--glass-shadow);
+  transition: background 0.38s var(--ease-luxury), border-color 0.38s var(--ease-luxury), transform 0.45s var(--ease-luxury), box-shadow 0.45s var(--ease-luxury);
+}
+.surface-card:hover,
+.stat-card:hover,
+.review-card:hover,
+.journal-card:hover {
+  background: var(--glass-surface-hover);
+  border-color: var(--glass-border-hover);
+}
+
+.mega-menu {
+  background: rgba(16, 16, 19, 0.78);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10), 0 32px 84px rgba(0, 0, 0, 0.65);
+}
+
+.cart-drawer,
+.mobile-nav {
+  background: rgba(16, 16, 19, 0.76);
+  backdrop-filter: blur(34px) saturate(155%);
+  -webkit-backdrop-filter: blur(34px) saturate(155%);
+  box-shadow: inset 1px 0 0 rgba(255, 255, 255, 0.10), -20px 0 70px rgba(0, 0, 0, 0.62);
+}
+
+.search-panel,
+.modal-surface {
+  background: rgba(20, 20, 23, 0.74);
+  backdrop-filter: blur(32px) saturate(150%);
+  -webkit-backdrop-filter: blur(32px) saturate(150%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 36px 96px rgba(0, 0, 0, 0.72);
+}
+
+.sticky-atc {
+  background: rgba(16, 16, 19, 0.72);
+  backdrop-filter: blur(28px) saturate(150%);
+  -webkit-backdrop-filter: blur(28px) saturate(150%);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 -16px 48px rgba(0, 0, 0, 0.45);
+}
+
+/* Smoked Glass Interactive Controls & Badges */
+.btn-outline {
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  backdrop-filter: blur(18px) saturate(140%);
+  -webkit-backdrop-filter: blur(18px) saturate(140%);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16);
+}
+.btn-outline:hover {
+  background: rgba(255, 255, 255, 0.14);
+  border-color: rgba(255, 255, 255, 0.56);
+}
+
+.currency-toggle,
+.carousel-btn,
+.mode-pill,
+.sort-select,
+.filter-chip,
+.pay-pill,
+.status-pill,
+.free-ship-bar {
+  background: rgba(255, 255, 255, 0.055);
+  backdrop-filter: blur(16px) saturate(135%);
+  -webkit-backdrop-filter: blur(16px) saturate(135%);
+  border-color: rgba(255, 255, 255, 0.13);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.10);
+}
+.filter-chip.active,
+.mode-pill.active,
+.tab-btn.active {
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--bg-primary);
+  border-color: rgba(255, 255, 255, 0.96);
+  box-shadow: 0 6px 22px rgba(255, 255, 255, 0.14);
+}
+
+.choice-card {
+  background: rgba(14, 14, 16, 0.52);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.10);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.07);
+}
+.choice-card.selected {
+  background: rgba(38, 38, 42, 0.72);
+  border-color: rgba(255, 255, 255, 0.62);
+}
+
+.badge:not(.badge-light),
+.card-action-icon:not(.active),
+.collection-arrow,
+.card-quick-overlay {
+  background: rgba(14, 14, 17, 0.56);
+  backdrop-filter: blur(18px) saturate(145%);
+  -webkit-backdrop-filter: blur(18px) saturate(145%);
+  border: 1px solid rgba(255, 255, 255, 0.16);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.14);
+}
+
+.newsletter-form input,
+.input-field {
+  background: rgba(14, 14, 17, 0.56);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-color: rgba(255, 255, 255, 0.12);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.06);
+}
+
+.toast {
+  background: rgba(20, 20, 23, 0.78);
+  backdrop-filter: blur(26px) saturate(150%);
+  -webkit-backdrop-filter: blur(26px) saturate(150%);
+  border-color: rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 18px 44px rgba(0, 0, 0, 0.55);
+}
+
+@media (max-width: 680px) {
+  .site-header.scrolled {
+    top: 8px;
+    left: 10px;
+    right: 10px;
+    height: 60px;
+  }
+  .site-header.scrolled .header-inner {
+    padding: 0 16px;
+  }
 }
 
 /* Reduced Motion Respect */
