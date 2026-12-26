@@ -1148,9 +1148,9 @@
       src: "assets/images/winter-ad-overcoat.webp?v=2",
       alt: "Model on misty brutalist rooftop wearing long tailored charcoal overcoat with sculptural brushstroke back print",
       align: "right",
-      pos: "32% 8%",
+      pos: "32% 0%",
       href: "#/shop",
-      cta: "Explore Collection"
+      cta: "Explore Overcoat"
     }
   ];
 
